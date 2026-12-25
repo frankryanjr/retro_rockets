@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Retro Rockets — Alpha 0.3</title>
+<title>Retro Rockets — Alpha 0.4 Test</title>
 <meta name="description" content="Retro Rockets: a retro vector lander. Catch, land and dock across six locations.">
 
 <style>
@@ -236,7 +236,7 @@ body{box-sizing:border-box;padding-block:env(safe-area-inset-top,0px) env(safe-a
 /* The main-menu skin selection is shared by all themes. */
 .skinPicker{margin-top:13px;text-align:left}
 .skinPicker>span{display:block;color:var(--amber);font-size:13px;letter-spacing:1.2px;margin-bottom:6px}
-.skinPicker .skinOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.skinPicker .skinOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pilotPanel .skinPicker button{min-height:44px;font-size:15px;letter-spacing:.3px;padding:8px 4px;box-shadow:none}
 @media(max-height:700px){.skinPicker{margin-top:9px}.skinPicker>span{margin-bottom:4px}#lobby:not([data-view]) #launchArt{height:clamp(74px,18vh,130px)}}
 </style>
@@ -403,6 +403,139 @@ button:focus-visible{outline-color:#eab35d}
 @media(max-height:740px){#hub #places svg,#hub #career svg{height:28px;width:48px}#hub #places button,#hub #career{gap:3px}}
 
 </style>
+<style id="skin90Style" media="not all">
+@font-face{font-family:"Rocket Pixel";src:url("pixel90/rocket-pixel.woff") format("woff");font-weight:400 900;font-display:swap}
+:root{--bg:#172938;--fg:#f8f6e8;--dim:#acc6df;--amber:#ffd66c;--red:#ff8962;--font:"Rocket Pixel",monospace;--pane:#253b4e;--edge:#7ea2bf;--teal:#78e7d9;color-scheme:dark}
+html,body{background:#111f2b;color:var(--fg);font-family:var(--font)}
+body{background:radial-gradient(ellipse at 50% 9%,#38556d 0%,#1c3449 45%,#0f1d29 100%)}
+#lobby{background:transparent;color:var(--fg)}
+#skyField{display:none}
+#pilotConsole{padding-inline:10px;justify-content:center}
+#brand{width:min(92%,420px);filter:none}
+#brand svg,#launchArt svg{image-rendering:pixelated}
+#launchArt{height:clamp(128px,26vh,250px);margin-top:5px}
+#pilotConsole:has(#pilotForm:not([hidden])) #brand{margin-bottom:3px}
+#launchArt svg{overflow:visible}
+#launchArt #ascend{animation:launch90 3.2s steps(6,end) infinite alternate}
+@keyframes launch90{from{transform:translate(-5px,4px)}to{transform:translate(5px,-4px)}}
+#launchArt #plume{animation:pixelFlame .18s steps(2) infinite alternate;transform-origin:84px 79px}
+@keyframes pixelFlame{to{opacity:.55;transform:scale(.92)}}
+@media(prefers-reduced-motion:reduce){#launchArt #ascend,#launchArt #plume{animation:none}}
+button,#hub button,#pilotForm .choices button,#profileList button{background:#3f5f79;color:#f8f6e8;border:2px solid #7fa0bb;border-top-color:#adcee8;border-left-color:#9abad4;border-bottom-color:#324e64;border-right-color:#324e64;border-radius:4px;box-shadow:0 3px 0 #0f1f2d,inset 0 2px 0 #ffffff17;font-size:16px;letter-spacing:0;line-height:1.2}
+button:not(:disabled):hover,#hub button:not(:disabled):hover,#pilotForm .choices button:hover,#profileList button:hover{background:#527592}
+button[aria-pressed=true],#hub button[aria-pressed=true],#hub .tab[aria-pressed=true]{background:#78e7d9;color:#152f4a;border-color:#bbfff0 #3f8e98 #3f8e98 #a2f6e8;box-shadow:0 3px 0 #15222f,inset 0 2px 0 #e7fff4a8}
+button:focus-visible{outline:2px solid #ffdc72;outline-offset:3px}
+button:active:not(:disabled){filter:brightness(.94)}
+.pilotPanel{width:min(94%,400px)}
+.pilotPanel button{font-size:15px;letter-spacing:0}
+.pilotLabel{font-size:13px;letter-spacing:0;color:#d6e5f0}
+#nameHint,#deviceNote,#version{font-family:system-ui,sans-serif;font-size:12px;color:#b8ccdc;line-height:1.25}
+#pilotField{background:#142431;border:2px solid #81a1bc;box-shadow:inset 0 3px 0 #0f1d29,0 3px 0 #0f1f2d;border-radius:4px}
+#callsign{color:#8df0df;font:400 clamp(18px,5vw,24px)/1 var(--font);caret-color:var(--amber)}
+#roll{border-left:2px solid #81a1bc;border-radius:0 2px 2px 0;color:#ffdc72;box-shadow:none;background:#3f5f79}
+#enterGame,#setup #go,#setup .big{background:#ffd66c;color:#213744;border:2px solid;border-color:#fff4bb #d5894e #d5894e #fff4bb;box-shadow:0 4px 0 #6a4235,inset 0 3px 0 #fff1ba;border-radius:4px}
+#enterGame{font-size:20px;min-height:53px;margin:17px 0 12px}
+#enterGame:hover,#setup #go:hover{background:#ffe58f}
+#pilotForm .choices button{font-size:14px;min-height:48px}
+#pilotForm #guest{color:#d6e7f2;font-size:14px;background:none;border:none;box-shadow:none}
+#profiles h2{color:#ffdc72;font-size:23px}
+#profiles p{font:600 15px/1.35 system-ui,sans-serif;color:#d5e4ef}
+#profileList small{color:#ffdc72}
+#guest,#cancelLogin{background:#3f5f79;border-color:#7fa0bb;color:var(--fg)}
+.skinPicker{margin-top:12px}
+.skinPicker>span{font-size:12px;color:#a8e8e4;letter-spacing:0}
+.pilotPanel .skinPicker button{font-size:13px;min-height:43px;letter-spacing:0;padding:4px 2px}
+#hub{color:#f8f6e8;width:min(92%,420px);font:400 15px/1.3 var(--font)}
+#lobby[data-view] #brand{width:min(62%,246px)}
+#hub .bar{border-color:#58758c;background:#1f3343;border:2px solid #577287;border-radius:4px;padding:8px;box-shadow:0 3px 0 #0f1f2d}
+#hub h2{font-size:clamp(15px,4.2vw,20px);color:#ecf6ff}
+#hub h2 svg{color:#ffd66c}
+#hub .bar button{font-size:12px;padding:6px;min-height:40px}
+#hub h3{color:#ffdc72;font-size:13px;letter-spacing:.6px}
+#hub #home{--tile-height:86px;--tile-gap:10px}
+#hub #places button,#hub #career{background:#2e4962;border:2px solid #7694ae;border-top-color:#a8c1d8;border-left-color:#96b2cb;border-bottom-color:#364e64;border-right-color:#364e64;box-shadow:0 3px 0 #0f1f2d,inset 0 2px 0 #ffffff0f;color:#f4f3fc;font-size:14px;gap:4px;padding:6px}
+#hub #places button[data-m=sea]{background:#24436c}
+#hub #places button[data-m=moon]{background:#3e5367}
+#hub #places button[data-m=mars]{background:#61372b}
+#hub #places button[data-m=station]{background:#3b556c}
+#hub #places button[data-m=asteroid]{background:#385265}
+#hub #career{background:#3f596b}
+#hub #places button:hover,#hub #career:hover{filter:brightness(1.16)}
+#hub #places svg,#hub #career svg{width:72px;height:42px;image-rendering:pixelated}
+#hub p,#hub .subtitle,#hub .note{font:600 14px/1.35 system-ui,sans-serif;color:#d3e0ea}
+#hub .careerRow{margin-bottom:12px}
+#hub .trophy{background:#3e596d;border-color:#93adbe #384f5f #384f5f #93adbe;color:#ffdc72;box-shadow:0 3px 0 #0f1f2d}
+#hub .menuUtilities button{font-size:14px}
+#hub .tabs{background:#172530}
+#hub .tabs button{font-size:12px}
+#hub .recordBoard,#hub .empty{background:#203446;border:2px solid #566e82;border-radius:4px}
+#hub .recordBoard h3,#hub .recordsHeading,#hub .empty svg{color:#ffdc72}
+#hub .recordHeader,.skinPicker>span,#hub .recordPilot small,#hub .rank,#hub .recordEmpty,#hub .boardNotice,#hub .recordBoard h3 span{color:#bdcfdd}
+#hub .recordHeader,.recordRow,#hub .score{border-color:#536c80}
+#hub .recordPilot,#hub .score strong,#hub .empty strong{color:#f5f1fc;font-size:13px}
+#hub .recordRow b,#hub .score b,#hub .recordBoard .ghostPlay{color:#8df0df}
+#hub .recordHeader+.recordRow,#hub .score.me{background:#324b60}
+#hub .recordBoard .ghostPlay{background:#3a546b;border-color:#7fa0bb;font:600 12px/1.15 system-ui,sans-serif;box-shadow:none}
+#hub .recordBoard .ghostPlay:disabled{opacity:.5}
+#hub .recordBoard .ghostPlay:not(:disabled):hover{background:#4f6f8a}
+#hub .recordBoard h3 span,#hub .recordPilot small,#hub .recordHeader,#hub .recordEmpty,#hub .boardNotice{font-family:system-ui,sans-serif}
+#challengeNote{color:#ffdc72}
+#app{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));gap:7px;max-width:520px}
+#hud{background:#223749;border:2px solid #6e90ad;border-top-color:#a2c0d7;border-left-color:#8eadc5;border-radius:5px;box-shadow:0 3px 0 #0f1f2d;padding:7px 3px;font-size:clamp(18px,5vw,25px);color:#8df0df;font-weight:400;gap:3px}
+#hud>div{background:#142230;padding:4px 1px;border-radius:2px}
+#hud small{color:#bfd7eb;font-size:clamp(10px,2.7vw,12px);margin-bottom:4px}
+#stage{border:3px solid #7193ae;border-top-color:#abcae3;border-left-color:#8dacc4;border-bottom-color:#324b60;border-right-color:#324b60;border-radius:6px;background:#0f1d29;box-shadow:0 3px 0 #0f1f2d}
+#stage canvas{image-rendering:pixelated}
+.screen,#setup{background:#1d3346;border-radius:3px;color:#f8f6e8}
+#setup{padding:15px 9px 10px;gap:clamp(8px,1.9cqh,15px)}
+#setup h1{font:400 clamp(23px,7.8cqw,35px)/1.15 var(--font);color:#ffd66c;text-shadow:2px 3px #0f1d29;max-width:100%}
+#setup p{font:600 15px/1.3 system-ui,sans-serif;max-width:38ch;color:#dbe9f4}
+#setup #demoControl{border:3px solid #7795af;border-top-color:#adcee8;border-left-color:#8eacc4;border-radius:4px;background:#11212e;box-shadow:0 3px 0 #0f1f2d;max-height:min(310px,42cqh);aspect-ratio:4/2.6;margin-bottom:8px}
+#demoBest{font:400 clamp(13px,3.8cqw,18px)/1.2 var(--font);color:#ffd66c;text-shadow:2px 2px #111f2b}
+#setup .row{width:min(100%,360px);gap:10px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+#setup button{font-size:clamp(12px,3.8cqw,17px);min-height:36px;padding:8px 4px}
+#setup #sea button,#setup #toggles button{font-size:clamp(11px,3.4cqw,15px)}
+#setup .row.launchActions{margin-top:clamp(16px,3.6cqh,30px);gap:21px;grid-template-columns:1fr 1.65fr}
+#setup #go{font-size:clamp(18px,5cqw,24px);min-height:52px}
+#setup #back{min-height:52px}
+#pad{gap:9px;grid-template-columns:1fr 1.5fr 1fr}
+#pad button{height:69px;background:#547c9d;border:3px solid;border-color:#a4c9e8 #355570 #355570 #a4c9e8;border-radius:9px;color:#fbf4ff;box-shadow:0 4px 0 #11202d,inset 0 3px 0 #cfebff36;font-size:22px;text-shadow:1px 2px #253d4f}
+#pad #thr{background:#d56541;border-color:#ff9f7f #8d3f27 #8d3f27 #ff9f7f;color:#fff4af}
+#pad button.on,#pad #thr.on{background:#ffd66c;color:#213744;border-color:#fff1b2 #c58446 #c58446 #fff1b2;text-shadow:none}
+.top{background:#3f5f79;color:#fffbef;border-color:#a4c9e8 #355570 #355570 #a4c9e8;box-shadow:0 2px 0 #11202d;font-size:12px}
+@container (height < 610px) or (width < 345px){
+ #setup{padding:12px 5px 8px;gap:8px}#setup #demoControl{max-height:37cqh;min-height:92px;margin-bottom:4px}
+ #setup button{min-height:32px;padding:6px 3px}#setup #back,#setup #go{min-height:42px}
+ #setup .row{gap:7px}#setup .row.launchActions{margin-top:15px;gap:16px}#setup p{font-size:13px}
+}
+@media(max-height:740px){#hub #home{--tile-height:70px}#hub #places svg,#hub #career svg{width:59px;height:34px}#hub #places button,#hub #career{font-size:13px;gap:3px}#lobby[data-view] #brand{width:187px;margin-bottom:9px}#pad button{height:58px;font-size:18px}}
+@media(max-height:620px){#hub #home{--tile-gap:8px;--tile-height:59px}#hub #places svg,#hub #career svg{width:48px;height:28px}#hub #places button,#hub #career{font-size:12px;gap:2px}#hub .bar{margin-bottom:8px}#lobby[data-view] #brand{width:150px}#setup .row.launchActions{margin-top:8px}}
+@media(max-width:355px){#hub .bar button{font-size:11px}#hub #places button,#hub #career{font-size:12px}#pilotForm .choices button{font-size:12px}.pilotPanel .skinPicker button{font-size:11px}#pad button{font-size:16px}}
+/* Ocean-blue console palette: contrasting gold launch, coral thrust and turquoise options. */
+:root{--bg:#0d2234;--fg:#f8f6e8;--dim:#a5c1d5;--amber:#ffd66c;--red:#ff7157;--pane:#16394b;--edge:#6babbc;--teal:#78e7d9}
+html,body{background:#07192a;color:var(--fg)}
+body{background:radial-gradient(ellipse at 50% 9%,#1d4b62 0%,#102d44 45%,#071828 100%)}
+#stage,#hud,#setup,.screen{background:#102b40}
+#hud>div,#pilotField{background:#091e2c}
+button,#hub button,#pilotForm .choices button,#profileList button{background:#21536b;border-color:#76adc4 #173948 #173948 #6097b2}
+button:not(:disabled):hover,#hub button:not(:disabled):hover,#pilotForm .choices button:hover,#profileList button:hover{background:#306b83}
+button[aria-pressed=true],#hub button[aria-pressed=true],#hub .tab[aria-pressed=true]{background:#78e7d9;color:#12333d;border-color:#bbfff0 #3f8e98 #3f8e98 #a2f6e8}
+#hub #places button,#hub #career{background:#1b3d58;border-color:#699ab6 #19364a #19364a #5689a3}
+#hub #places button[data-m=sea]{background:#17566b}
+#hub #places button[data-m=moon]{background:#334b59}
+#hub #places button[data-m=mars]{background:#623b31}
+#hub #places button[data-m=station]{background:#284b63}
+#hub #places button[data-m=asteroid]{background:#384f55}
+#hub #career{background:#2b5261}
+#hub #places button:hover,#hub #career:hover{filter:brightness(1.16)}
+#hub .trophy{background:#1e435a;border-color:#699ab6 #19364a #19364a #5689a3;color:#ffdc72}
+#hub .recordBoard,#hub .empty{background:#112e43;border-color:#447287}
+#hub .tabs{background:#0b2031}
+#setup #go,#enterGame,#setup .big{background:#ffd66c;color:#253343;border-color:#fff4bb #d5894e #d5894e #fff4bb}
+#pad button{background:#286487;border-color:#81bdd5 #173e55 #173e55 #81bdd5;color:#fbf4ff;text-shadow:1px 2px #12313f}
+#pad #thr{background:#df6541;border-color:#ffad84 #a73a2a #a73a2a #ffad84;color:#fff4af}
+#pad button.on,#pad #thr.on{background:#ffd66c;border-color:#fff1b2 #c58446 #c58446 #fff1b2;color:#253343;text-shadow:none}
+</style>
 </head>
 <body>
 <main id="lobby" aria-label="Retro Rockets pilot selection">
@@ -468,7 +601,7 @@ button:focus-visible{outline-color:#eab35d}
         <div id="nameError" role="alert"></div>
         <button id="enterGame" class="sunButton" type="submit"><svg aria-hidden="true" width="15" height="16" viewBox="0 0 15 16"><path d="M1 0L15 8L1 16Z" fill="currentColor"/></svg>START GAME</button>
         <div class="choices">
-          <button type="button" id="signIn">LOG IN</button>
+          <button type="button" id="signIn">SAVED PILOTS</button>
           <button type="button" id="scores">LEADERBOARDS</button>
         </div>
         <button id="guest" type="button">PLAY AS GUEST</button>
@@ -483,7 +616,7 @@ button:focus-visible{outline-color:#eab35d}
         <div id="profileList"></div>
         <button type="button" id="cancelLogin">BACK</button>
       </section>
-      <div id="deviceNote">Profiles and scores saved locally.</div><div id="version">ALPHA 0.3 · 50’S SKIN</div>
+      <div id="deviceNote">Named pilots save online scores. Guest play stays on this device.</div><div id="version">ALPHA 0.4 TEST · 50’S SKIN</div>
     </div>
   </div>
 </main>
@@ -531,6 +664,13 @@ button:focus-visible{outline-color:#eab35d}
   </div>
   <div id="pad"><button id="lft" aria-label="Tilt left">◄</button><button id="thr">▲ THRUST</button><button id="rgt" aria-label="Tilt right">►</button></div>
 </div>
+<template id="brand90"><svg viewBox="0 0 400 128" aria-hidden="true"><image href="pixel90/logo.png" width="400" height="128" style="image-rendering:pixelated"/></svg></template>
+<template id="launch90"><svg viewBox="0 0 480 224" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs><clipPath id="pixelTitleClip"><rect x="14" y="0" width="452" height="224" rx="4"/></clipPath></defs>
+<g clip-path="url(#pixelTitleClip)"><image href="pixel90/title-space.png" width="480" height="224" style="image-rendering:pixelated"/>
+<g id="ascend" style="image-rendering:pixelated" transform="translate(0 0)">
+<image href="pixel90/title-ship.png" x="135" y="29" width="126" height="146" style="image-rendering:pixelated"/>
+</g></g><rect x="14" y="0" width="452" height="224" rx="4" fill="none" stroke="#81a0ba" stroke-width="4"/><path d="M16 220H464" stroke="#3d586e" stroke-width="4"/></svg></template>
 <template id="brand80">
       <svg viewBox="0 0 398 113" aria-hidden="true">
         <defs>
@@ -831,6 +971,7 @@ function danger(s){
 }
 function end(s,why){s.state="crash";s.why=why;s.burn=0;return s}
 </script>
+<script src="online.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d");
 const mem={}; // still works for this visit if the browser refuses storage
@@ -996,7 +1137,7 @@ $("ghost").onclick=()=>{ghostOn=!ghostOn;saveOptions();setup()};
 function start(){
   if(career&&(!career.lives||career.stage>=CAREER.length))return newCareer();
   exampleActive=false;audio();beep(440,0,.08);document.activeElement.blur();
-  s=fresh();if(career)career.started=true;
+  s=fresh();RR.begin();if(career)career.started=true;
   rec=[[Math.round(s.x),Math.round(s.y),+s.a.toFixed(2),0,0]];bits=[];close=0;endT=0;fuelBeep=0;playing=true;shown=false;setPause(false);
   $("setup").hidden=true;$("home").hidden=true;$("pause").hidden=false;
 }
@@ -1005,11 +1146,15 @@ const RUD="RUD!";
 const BOOMS=[RUD,"KABOOM!","KABLAMO!","KAPOW!","BLAMMO!","KERPLOW!"];let boomN=0,boom="";
 function finish(){
   playing=false;endT=0;$("pause").hidden=true;
-  const replay=flightRecord();
-  if(career)career.flights.push({...replay,stage:career.stage});
+  const replay=flightRecord(),proof=RR.proof(s,seed);
+  if(career){
+    career.flights.push({...replay,stage:career.stage});
+    (career.onlineFlights??=[]).push(proof);
+  }
   saveGhost(replay);
   if(s.state==="caught"){
     saveMissionRecord(replay);
+    RR.submit(pilot,{kind:"mission",flight:proof});
     if(s.m==="station")dockSound();else [523,659,784,1047].forEach((f,i)=>chime(f,i*.13));
     if(career){career.score+=s.score;career.stage++;career.attempt=0;if(career.stage>=CAREER.length){career.score+=career.lives*500;saveCareer()}}
     else{
@@ -1052,7 +1197,10 @@ function saveMissionRecord(replay){
 function saveCareer(){
   const k=scoreKey("cc-career-"+veh+"-"+lvl);
   if(career.score>(+store.get(k)||0))store.set(k,career.score);
-  if(career.score>0)saveRankRecord("career",{score:career.score,level:lvl,craft:veh,flights:career.flights.slice(),missions:career.stage});
+  if(career.score>0){
+    saveRankRecord("career",{score:career.score,level:lvl,craft:veh,flights:career.flights.slice(),missions:career.stage});
+    RR.submit(pilot,{kind:"career",flights:career.onlineFlights?.slice()||[]});
+  }
 }
 function recordHasGhost(r){
   return r?.flight?validReplay(r.flight):Array.isArray(r?.flights)&&r.flights.length>0&&r.flights.every(validReplay);
@@ -1495,6 +1643,540 @@ function hud(){
 }
 return {draw,drawExample,hud};
 })(),
+  "90s":(()=>{
+const FG="#f8f6e8",DIM="#69d1ce",AM="#ffdc72",RD="#ff8359",WH="#ffdc72",RUST="#f8a066",RUSTDIM="#a45941",MOON="#c3d7ed",MOONDIM="#809db7",BLUE="#91f7df";
+const pxBuffer=document.createElement("canvas"),g=pxBuffer.getContext("2d");
+const demoBuffer=document.createElement("canvas"),dg=demoBuffer.getContext("2d");
+const screenContext=cv.getContext("2d");
+function bufferSize(canvas,w,h){
+  const k=Math.min(1,220/w);
+  const x=Math.max(1,Math.round(w*k)),y=Math.max(1,Math.round(h*k));
+  if(canvas.width!==x||canvas.height!==y){canvas.width=x;canvas.height=y}
+  return [x/w,y/h]
+}
+function blit(ctx,canvas,w,h){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(canvas,0,0,w,h)}
+
+const sky=seeded(2026),stars=Array.from({length:110},()=>{const z=sky();
+  return [-60+sky()*(W+120),sky()*640,.5+z*z*z*2.6,.35+sky()*.65]}); // mostly faint and small, a few big
+
+function inkGradient(ctx,x0,y0,x1,y1,stops){const grad=ctx.createLinearGradient(x0,y0,x1,y1);stops.forEach(([n,c])=>grad.addColorStop(n,c));return grad}
+function skyInk(ctx,w,h,mission){
+  const q=ctx.createLinearGradient(0,0,0,h);
+  const bands=mission==="mars"?["#101927","#151d2b","#1c202b","#24242b","#2b282b","#322b2b","#39302c","#40352e","#493a30","#503e32"]:["#08182b","#0a1d31","#0d2238","#0f283f","#122e46","#15344d","#183a54","#1b405b","#1e4662","#224c69","#275270","#2d5876","#345e7d","#3a6585","#416b8a","#48728f"];
+  bands.forEach((c,i)=>{q.addColorStop(i/bands.length,c);q.addColorStop((i+1)/bands.length-.00001,c)});return q
+}
+function inkCrater(ctx,x,y,r,squash=.59,a=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);
+  ctx.fillStyle="#1f3649";ctx.beginPath();ctx.ellipse(0,0,r,r*squash,0,0,6.2832);ctx.fill();
+  ctx.fillStyle="#7a96af";ctx.beginPath();ctx.ellipse(0,r*.17,r*.82,r*squash*.56,0,0,6.2832);ctx.fill();
+  ctx.fillStyle="#c2d7e8";ctx.fillRect(-r*.5,r*squash*.53,r,.9);
+  ctx.restore()
+}
+function lithoSurface(ctx,pts,top,bottom,colors,seed=82){
+  ctx.save();ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+  const xs=pts.map(p=>p[0]),minX=Math.min(...xs),maxX=Math.max(...xs),span=maxX-minX;
+  const red=["#b96b52","#885148","#a45e50","#c47553","#ff8255"].includes(colors[0]);
+  const pal=seed===721?["#b3cddf","#7f9eb6","#516e86","#2e475c"]:red?["#ffbd77","#e37e6d","#985641","#5e362b"]:["#c9d4ec","#8fabc6","#5c7c9c","#395066"];
+  ctx.fillStyle=pal[2];ctx.fill();ctx.clip();
+  // Fill the top rubble layer following the actual terrain, then hand-placed dither clusters.
+  const contour=pts.slice(0,-2).filter(p=>p[1]<bottom-3);
+  if(seed!==721&&contour.length>1){
+    const lower=contour.map(([x,y],i)=>[x,y+12+(i*19%14)]).reverse();
+    polygon(ctx,[...contour,...lower],pal[1]);
+    const edge=contour.map(([x,y],i)=>[x,y+3+(i%3)*1.5]).reverse();
+    polygon(ctx,[...contour,...edge],pal[0]);
+  }else{
+    ctx.fillStyle=pal[1];ctx.fillRect(minX,top,span,44);
+  }
+  const rng=seeded(seed);const n=Math.min(240,Math.ceil(span*.7));
+  for(let i=0;i<n;i++){
+    const x=Math.floor((minX+rng()*span)/2)*2,y=Math.floor((top+rng()*Math.min(160,bottom-top))/2)*2;
+    ctx.fillStyle=i%4?pal[1]:pal[3];ctx.fillRect(x,y,2+(i%4)*2,2);
+    if(i%5===0){ctx.fillStyle=pal[3];ctx.fillRect(x+2,y+2,4,2)}
+  }
+  ctx.restore()
+}
+function disc(ctx,x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fillStyle=col;ctx.fill()}
+function polygon(ctx,points,color){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function planet(ctx,x,y,r,colors=["#f8e2a5","#e99276","#a56756"]){
+  ctx.save();ctx.translate(x,y);
+  // Far ring arc comes first, so the opaque planet hides it. Only the near arc crosses the visible disc.
+  function ringArc(start,end){ctx.strokeStyle="#a9bdc9";ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(0,0,r*1.49,r*.32,-.38,start,end);ctx.stroke()}
+  ringArc(Math.PI,Math.PI*2);
+  disc(ctx,0,0,r,colors[2]);ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,6.2832);ctx.clip();
+  disc(ctx,-r*.26,-r*.19,r*.84,colors[1]);disc(ctx,-r*.38,-r*.32,r*.62,colors[0]);
+  for(let yy=-r;yy<r;yy+=r*.22){ctx.fillStyle=colors[2];ctx.globalAlpha=.45;ctx.fillRect(-r,yy,r*2,r*.05)}ctx.globalAlpha=1;
+  ctx.restore();ringArc(0,Math.PI);ctx.restore()
+}
+function pixelStar(ctx,x,y,z,a){ctx.fillStyle=a>.75?"#e9f4ff":a>.45?"#a9c0d7":"#6a839b";const d=z>1.8?2.7:1.55;ctx.fillRect(Math.round(x),Math.round(y),d,d);if(z>2.7){ctx.fillRect(x-2,y+1,7,1.3);ctx.fillRect(x+1,y-2,1.3,7)}}
+function pixelBeacon(ctx,x,y,t,r,safe){const on=t%1<.5;ctx.fillStyle=safe?(on?"#7affa4":"#286e66"):(on?"#ff8359":"#884937");ctx.fillRect(x-r,y-r,r*2,r*2);if(on){ctx.fillStyle=safe?"#e1ffd9":"#ffd6b6";ctx.fillRect(x-r*.5,y-r*.5,r,r)}}
+
+function moonArt(ctx,x,y,r,crescent=false){
+  ctx.save();ctx.translate(x,y);
+  const step=Math.max(1,r/15);
+  for(let yy=-r;yy<r;yy+=step)for(let xx=-r;xx<r;xx+=step){
+    const nx=(xx+step*.5)/r,ny=(yy+step*.5)/r;if(nx*nx+ny*ny>1)continue;
+    if(crescent&&((nx-.42)*(nx-.42)+(ny+.12)*(ny+.12)<.93*.93))continue;
+    const light= -.48*nx-.36*ny+Math.sqrt(1-nx*nx-ny*ny)*.55;
+    const pits=[[-.39,-.27,.20],[-.17,.41,.22],[.4,.15,.13],[.16,-.48,.10]];
+    let shade=light>.65?0:light>.28?1:light>-.05?2:3;
+    for(const [px,py,pr] of pits)if((nx-px)**2+(ny-py)**2<pr*pr)shade=Math.min(3,shade+1);
+    ctx.fillStyle=["#f1f0dc","#c5cbd6","#909daF","#61768a"][shade];ctx.fillRect(Math.floor(xx),Math.floor(yy),Math.ceil(step),Math.ceil(step))
+  }
+  ctx.restore()
+}
+// Original six-wheeled Mars rover sprite. The mast, booms and suspension are decorative only.
+function roverArt(ctx,x,y){
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle="#63362d";ctx.fillRect(-14,0,28,2);
+  // six wheels, near and far bogies
+  for(const w of [-11,0,11]){ctx.fillStyle="#51362f";ctx.fillRect(w-2,-6,5,5);ctx.fillStyle="#abbaaf";ctx.fillRect(w,-5,2,2)}
+  ctx.fillStyle="#323b40";ctx.fillRect(-13,-3,27,2);
+  for(const w of [-10,0,10]){ctx.fillStyle="#222b32";ctx.fillRect(w-3,-5,6,5);ctx.fillStyle="#667881";ctx.fillRect(w-2,-4,4,3);ctx.fillStyle="#c1c6bd";ctx.fillRect(w-1,-3,2,2)}
+  ctx.fillStyle="#c7c0aa";ctx.fillRect(-12,-12,24,7);ctx.fillStyle="#eaf1dd";ctx.fillRect(-12,-12,20,2);
+  ctx.fillStyle="#8d8a78";ctx.fillRect(7,-10,5,5);ctx.fillStyle="#917d53";ctx.fillRect(-10,-9,6,3);ctx.fillStyle="#b9a679";ctx.fillRect(-10,-13,6,2);
+  ctx.fillStyle="#c5c9b9";ctx.fillRect(4,-19,2,7);ctx.fillRect(2,-21,7,3);ctx.fillStyle="#284454";ctx.fillRect(6,-21,3,2);
+  ctx.fillStyle="#b1bab6";ctx.fillRect(-6,-18,1,6);ctx.fillRect(-9,-17,6,2);
+  ctx.fillStyle="#b1b8a4";ctx.fillRect(12,-10,4,2);ctx.fillRect(14,-8,2,5);
+  ctx.restore()
+}
+function contourY(pts,x){for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const [a,b]=pts[i-1],[c,d]=pts[i];return b+(d-b)*(x-a)/(c-a||1)}return pts[pts.length-1][1]}
+function olympus(ctx,pts,bottom){
+  // Broad shield volcano and summit caldera, behind the actual terrain.
+  polygon(ctx,[...pts,[pts[pts.length-1][0],bottom],[pts[0][0],bottom]],"#70463e");
+  const apron=pts.map(([x,y],i)=>[x,y+6+(i%3)*1.5]);
+  polygon(ctx,[...pts,...apron.reverse()],"#ac6b50");
+  const edge=pts.map(([x,y])=>[x,y+1.5]);
+  ctx.beginPath();edge.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle="#c2865f";ctx.lineWidth=1.1;ctx.stroke()
+}
+function line(pts,col,w=1.6,shut=false){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(shut)g.closePath();g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+function dashed(pts,col,w=1){g.setLineDash([4,5]);line(pts,col,w);g.setLineDash([])}
+function text(str,x,y,col,px=17){g.save();g.textAlign="center";g.font="400 "+px+'px "Rocket Pixel",monospace';g.lineJoin="round";const max=388;g.fillStyle="#11222f";g.fillText(str,x+2,y+3,max);g.fillStyle=col;g.fillText(str,x,y,max);g.restore()}
+function circle(x,y,r,col){const p=[];for(let i=0;i<=24;i++)p.push([x+r*Math.cos(i*.2618),y+r*Math.sin(i*.2618)]);line(p,col,1.4)}
+function hill(pts,col,w){const bottom=900,top=Math.min(...pts.map(p=>p[1]));const colors=col===RUST?["#ff8255","#e37e6d","#985641"]:col===MOON?["#c6d7ea","#8fabc6","#5c7c9c"]:col===RUSTDIM?["#885148","#985641","#5e362b"]:["#809db7","#5c7c9c","#395066"];lithoSurface(g,[...pts,[pts[pts.length-1][0],bottom],[pts[0][0],bottom]],top,bottom,colors);line(pts,col,w)}
+const camX=()=>s.m==="tower"?Math.min(0,s.x-50)+Math.max(0,s.x-360):Math.max(0,Math.min(PHYS[s.m].wide-W,s.x-W/2));
+const camY=()=>Math.min(0,s.y-90);
+function ridge(speed,base,h,col){const c=camX()*speed,pts=[];for(let i=-3;i<24;i++)pts.push([i*60-c,base-((i*53+97)%7)*h/7]);hill(pts,col,1)}
+// Distant lunar regolith: broad, weathered silhouettes rather than angular peaks.
+// Draw separately from the collision terrain; the sampled curves retain the low-res pixel edges.
+function lunarHills(ctx,left,right,base,height,offset,bottom,near=false){
+  const pts=[],span=right-left;
+  const n=Math.ceil(span/4),period=near?154:245;
+  for(let i=0;i<=n;i++){
+    const x=left+span*i/n,z=(x+offset)*Math.PI*2/period;
+    const profile=.50+.29*Math.cos(z)+.15*Math.sin(z*.53+1.8)+.06*Math.cos(z*1.49-.6);
+    pts.push([x,base-height*profile])
+  }
+  const fill=near?"#52738b":"#3e5b72",rim=near?"#789bb3":"#66859d",mid=near?"#62869e":"#506f87";
+  polygon(ctx,[...pts,[right,bottom],[left,bottom]],fill);
+  polygon(ctx,[...pts,...pts.map(([x,y])=>[x,y+height*.105+1]).reverse()],mid);
+  polygon(ctx,[...pts,...pts.map(([x,y])=>[x,y+height*.027+.8]).reverse()],rim)
+}
+function earth(x,y,ctx=g,clouds=true){
+  ctx.save();ctx.translate(x,y);
+  disc(ctx,0,0,34,"#354d93");ctx.save();ctx.beginPath();ctx.arc(0,0,34,0,6.2832);ctx.clip();disc(ctx,-10,-9,29,"#5591d3");disc(ctx,-14,-13,23,"#75cbe3");
+  polygon(ctx,[[-33,-7],[-24,-18],[-13,-18],[-9,-12],[-4,-12],[-4,-5],[6,-5],[2,5],[-8,10],[-8,17],[-16,22],[-25,12]],"#5bd4a8");
+  polygon(ctx,[[7,-34],[20,-31],[20,-25],[28,-25],[35,-14],[26,-4],[17,-7],[17,-12],[4,-17]],"#69c8aa");
+  if(clouds){ctx.fillStyle="#d0f0ee";ctx.fillRect(-28,-1,13,3);ctx.fillRect(-18,2,18,3);ctx.fillRect(6,-16,19,3);ctx.fillRect(14,-13,17,3);ctx.fillRect(-17,15,12,3);}
+  ctx.restore();ctx.restore()
+}
+const LAND=[[[0,30],[28,16],[62,20],[70,34],[52,44],[58,62],[40,80],[30,58],[8,50]],
+  [[140,22],[176,12],[214,18],[232,36],[204,40],[212,58],[188,74],[174,52],[150,44]],
+  [[290,40],[318,30],[346,42],[338,60],[306,66],[284,54]],[[390,14],[430,24],[418,40],[396,36]]];
+function bigEarth(){
+  const R=620,cx=W/2,cy=596+R;
+  g.save();g.beginPath();g.arc(cx,cy,R,0,6.2832);g.fillStyle="#5f8dbb";g.fill();g.clip();
+  const drift=camX()*.12+s.t*2.5;
+  for(let k=-1;k<3;k++)for(const shape of LAND)polygon(g,shape.map(q=>[q[0]+k*520-(drift%520),596+q[1]+Math.pow((q[0]+k*520-(drift%520)-cx)/36,2)*.7]),"#66cfa9");
+  g.restore();g.strokeStyle="#a5e9f2";g.lineWidth=3;g.beginPath();g.arc(cx,cy,R,Math.PI,Math.PI*2);g.stroke()
+}
+function backdrop(){
+  const c=camX();
+  if(s.m==="mars"){
+    const x=290-c*.14;
+    olympus(g,[[x-330,560],[x-240,556],[x-222,532],[x-160,492],[x-95,452],[x-48,434],[x-34,441],[x+28,439],[x+42,431],[x+100,455],[x+170,498],[x+232,534],[x+250,556],[x+340,560]],900);
+    const far=[];for(let i=-3;i<22;i++)far.push([i*70-c*.4,559+((i*37+70)%5)*8-(i%2?12:0)]);
+    hill(far,RUSTDIM,1);
+  }else if(s.m==="moon"){earth(300-c*.04,150);lunarHills(g,-40,W+40,540,95,c*.12,900);lunarHills(g,-40,W+40,585,43,c*.35+47,900,true)}
+  else if(s.m==="tower"){moonArt(g,356-c*.08,88,24);ridge(.25,GROUND,38,"#426480")}
+  else if(s.m==="sea"){moonArt(g,318-c*.08,130,23,true)}
+  else if(s.m==="station")bigEarth();
+  else planet(g,82-c*.04,156,42)
+}
+function arm(dy,col){
+  const tip=TOWER_X-88+close*4,y=ARM_Y+dy*(1-close*.7);
+  polygon(g,[[TOWER_X,y-4],[tip,y-4],[tip+7,y+6],[TOWER_X,y+11]],"#d6dfe8");
+  line([[tip,y],[tip+28,y]],AM,4);
+  line([[tip+34,y+3],[TOWER_X,y+7]],"#df6b46",2);
+}
+function tower(){
+  g.fillStyle="#2e4456";g.fillRect(-900,GROUND,PHYS.tower.wide+1300,300);
+  g.fillStyle="#cddbe9";g.fillRect(TOWER_X,TOWER_TOP,30,GROUND-TOWER_TOP);
+  g.fillStyle="#7a95ad";g.fillRect(TOWER_X+21,TOWER_TOP,9,GROUND-TOWER_TOP);
+  for(let y=TOWER_TOP+8;y<GROUND-6;y+=24){g.fillStyle="#2a3d4e";g.fillRect(TOWER_X+5,y,13,13);g.fillStyle="#db6a46";g.fillRect(TOWER_X+21,y,9,8)}
+  line([[-900,GROUND],[PHYS.tower.wide+400,GROUND]],"#aabdcd",4);for(let xx=-160;xx<PHYS.tower.wide+400;xx+=34){g.fillStyle="#435d72";g.fillRect(xx,GROUND+9,26,4);g.fillStyle="#6d8497";g.fillRect(xx+5,GROUND+20,11,3)}
+  line([[TOWER_X+15,TOWER_TOP],[TOWER_X+15,TOWER_TOP-30]],FG,2);
+  polygon(g,[[CX-30,GROUND],[CX-22,GROUND-30],[CX+22,GROUND-30],[CX+30,GROUND]],"#7390a9");
+  line([[CX-22,GROUND-30],[CX+22,GROUND-30]],WH,3);
+}
+function waves(y,amp,speed,col,w){
+  const c=camX(),pts=[];for(let x=Math.floor(c/8)*8-200;x<=c+W+200;x+=8)pts.push([x,y+amp*.6*Math.sin(x*.045+s.t*speed)+amp*.4*Math.sin(x*.11-s.t*speed*1.7)]);
+  line(pts,col,w);
+}
+function buoy(x){ // fixed spot in the sea; it only bobs on the waves
+  const S=SEA[s.sea],y=GROUND+S.wave*.6*Math.sin(x*.045+s.t*1.6)+S.wave*.4*Math.sin(x*.11-s.t*2.72);
+  g.save();g.translate(x,y);g.rotate(S.wave*.018*Math.sin(s.t*1.9));
+  g.fillStyle="#0e2938";g.fillRect(-9,-18,18,20);
+  line([[-11,2],[-7,-12],[7,-12],[11,2]],FG,2,true);line([[-9,-5],[9,-5]],FG,2);
+  line([[-4,-12],[-2,-32],[2,-32],[4,-12]],FG,1.6);
+  const k=s.t%3,glow=k<.15?k/.15:k<.5?1:k<.9?(.9-k)/.4:0; // buoy flash: quick on, brief hold, fade, then dark; every 3s
+  if(glow){g.globalAlpha=.28*glow;g.fillStyle=RD;g.beginPath();g.arc(0,-36,11,0,6.2832);g.fill();g.globalAlpha=1}
+  g.fillStyle="#8d332b";g.beginPath();g.arc(0,-36,4,0,6.2832);g.fill();
+  g.globalAlpha=glow;g.fillStyle=RD;g.shadowColor=RD;g.shadowBlur=18*glow;
+  g.beginPath();g.arc(0,-36,4,0,6.2832);g.fill();g.shadowBlur=0;g.globalAlpha=1;
+  g.restore();
+}
+function drawSea(){
+  const d=deck(s),S=SEA[s.sea],H2=DECK_HALF;
+  g.beginPath();for(let x=Math.floor(camX()/8)*8-200;x<=camX()+W+200;x+=8)g.lineTo(x,GROUND+S.wave*.6*Math.sin(x*.045+s.t*1.6)+S.wave*.4*Math.sin(x*.11-s.t*2.72));g.lineTo(camX()+W+200,1000);g.lineTo(camX()-200,1000);g.closePath();g.fillStyle="#33509c";g.fill();
+  waves(GROUND-6,S.wave*.7,1.1,"#92e4e6",2);waves(GROUND+22,S.wave*.75,.8,"#72b0df",3);waves(GROUND+39,S.wave*.7,1.3,"#5c88b4",4);for(let j=0;j<20;j++){const x=camX()+((j*71+s.t*7)%440)-20,y=GROUND+12+(j*13%59);g.fillStyle=j%3?"#748fd1":"#a2d9e7";g.fillRect(x,y,8+j%4*3,2)}
+  g.save();g.translate(d.x,d.y);g.rotate(d.a);
+  g.fillStyle="#cbdbea";g.beginPath();g.moveTo(-H2,0);g.lineTo(H2,0);g.lineTo(H2-12,24);g.lineTo(-H2+12,24);g.closePath();g.fill();
+  line([[-H2,0],[H2,0],[H2-12,24],[-H2+12,24]],FG,2,true);
+  for(const x of[-H2,H2])line([[x,0],[x,-7]],FG,2);
+  line([[-H2+8,2],[H2-8,2]],AM,4);line([[-H2+7,10],[H2-7,10]],"#e3724d",5);line([[-H2+17,19],[H2-17,19]],"#4e687e",4);
+  g.restore();
+  waves(GROUND,S.wave,1.6,FG,2);buoy(W/2); // middle of the view at the start of a flightwaves(GROUND+18,S.wave*.8,1.2,DIM,1);
+  if(s.sea==="stormy")for(let i=0;i<45;i++){const x=camX()+(i*97+s.t*90)%(W+60)-30,y=camY()+(i*53+s.t*420)%(GROUND-camY());line([[x,y],[x-3,y+11]],DIM,1)}
+  if(guides&&s.state==="fly")dashed([[d.x,d.y-80],[d.x,d.y-6]],DIM);
+}
+function drawLand(){
+  const L=s.land,moon=s.m==="moon";hill(L.pts,moon?MOON:RUST,2);
+  if(!moon){
+    // One world-anchored, decorative rover near the initial view, well clear of the landing pad.
+    // These centres are all midpoints of the actual 40-unit terrain segments.
+    const candidates=[180,140,220,100,260],slope=x=>(groundY(s,x+14)-groundY(s,x-14))/28;
+    const rx=candidates.reduce((best,x)=>Math.abs(slope(x))*2+Math.abs(x-180)/100<Math.abs(slope(best))*2+Math.abs(best-180)/100?x:best,180);
+    g.save();g.translate(rx,groundY(s,rx));g.rotate(Math.atan(slope(rx)));roverArt(g,0,0);g.restore()
+  }
+  if(moon)for(let i=1;i<L.pts.length;i+=3){const [x,y]=L.pts[i];if(Math.abs(x-L.px)>L.half+40){const c=[];for(let k=0;k<=16;k++)c.push([x+18*Math.cos(k*.3927),y+22+5*Math.sin(k*.3927)]);line(c,MOONDIM,1)}}
+  const a=L.px-L.half,b=L.px+L.half;
+  line([[a,L.py],[b,L.py]],WH,4);
+  for(const x of[a,b]){line([[x,L.py],[x,L.py-9]],FG,1.5);g.fillStyle=Math.floor(s.t*2)%2?AM:DIM;g.fillRect(x-2,L.py-13,4,4)}
+  if(guides&&s.state==="fly"){dashed([[L.px,L.py-90],[L.px,L.py-6]],DIM);dashed([[a,L.py+7],[b,L.py+7]],AM,2)}
+}
+function box(r,col,fill,w=1.3){ // a part of the station plan
+  const x0=issX(r[0]),y0=issY(r[1]),x1=issX(r[2]),y1=issY(r[3]);
+  g.fillStyle=fill;g.fillRect(x0,y0,x1-x0,y1-y0);line([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],col,w,true);
+}
+function drawStation(){
+  const {x,y}=PORT,GOLD="#ffd66c",PANEL="#6c99c4",HULL="#dce4ef";
+  const seg=(a,b,c,d,col=FG,w=1.2)=>line([[issX(a),issY(b)],[issX(c),issY(d)]],col,w);
+  // eight long solar wings, each with its centre slot and a stem to the truss
+  for(const w of ISS.wings){
+    const [a,b,c,d]=w,m=(a+c)/2;box(w,GOLD,PANEL);box([m-8,b+10,m+8,d-10],GOLD,"#0e2938",1);
+    for(let yy=b+20;yy<d;yy+=24)seg(a,yy,c,yy,"#9cbee2",1);seg(m,b<300?315:357,m,b<300?325:365);
+  }
+  for(const r of ISS.radiators)box(r,FG,"#0e2938",1);
+  // truss with cross-bracing
+  box(ISS.truss,FG,"#0e2938");
+  for(let k=128;k<936;k+=24){seg(k,325,k+24,357,DIM,1);seg(k,357,k+24,325,DIM,1)}
+  // spine, top laboratory, lower crossbar and docking adapter
+  for(const r of ISS.modules){box(r,FG,HULL,1.3);const [a,b,c,d]=r;if(c-a>20&&d-b>12){g.fillStyle="#db6a46";g.fillRect(issX(a),issY(b),Math.max(1,(c-a)*.10), (d-b)*.34)}}
+  circle(issX(448),issY(235),6.5,FG);
+  seg(381,185,381,212);seg(410,185,410,212);
+  pixelBeacon(g,x,y-8,s.t,3.2,stationSafe(s));
+  if(s.state==="caught"){g.fillStyle=FG;for(const d of[-1,1])g.fillRect(x+d*13-2,y-4,4,4)}
+  if(guides&&s.state==="fly"){const t=LVL[s.l].tol;dashed([[x,y+4],[x,y+120]],DIM);dashed([[x-t,y],[x+t,y]],AM,2)}
+}
+function drawRock(){
+  const spin=spinAt(s),pts=[];
+  for(let i=0;i<=180;i++){const a=i/180*6.28319,r=rockRadius(s,a-spin);pts.push([ROCK.x+r*Math.sin(a),ROCK.y-r*Math.cos(a)])}
+  lithoSurface(g,pts,ROCK.y-ROCK.r,ROCK.y+ROCK.r,["#a8bfcc","#6f92ac","#304f68"],721);line(pts,MOON,1.5);
+  const h=padHalf(s)/ROCK.r;
+  for(let k=0;k<6;k++){
+    const c=spin+k*1.0472,p=[];for(let i=-6;i<=6;i++){const a=c+h*i/6;p.push([ROCK.x+ROCK.r*Math.sin(a),ROCK.y-ROCK.r*Math.cos(a)])}
+    line(p,WH,4);if(guides)dashed(p.map(q=>[ROCK.x+(q[0]-ROCK.x)*.95,ROCK.y+(q[1]-ROCK.y)*.95]),AM,2);
+    inkCrater(g,ROCK.x+70*Math.sin(c+.8),ROCK.y-70*Math.cos(c+.8),14,.62,c);
+  }
+}
+// the craft itself; used in outline for the ghost
+function craft(x,y,a,col,solid,legs){
+  paintCraft(g,line,s,x,y,a,col,solid,legs,guides);
+}
+function paintCraft(g,line,s,x,y,a,col,solid,legs,showGuide){
+  const {h,w,pin}=VEH[s.v],t=-h/2,b=h/2;
+  g.save();g.translate(x,y);g.rotate(a);
+  const booster=s.v==="booster";
+  // A stepped silhouette uses the same nose, base and pin position as the shared vehicle.
+  const body=booster?[[-w,b],[-w,t+9],[-w+3,t+9],[-w+3,t],[w-3,t],[w-3,t+9],[w,t+9],[w,b]]:
+    [[-w,b],[-w,t+24],[-w+3,t+14],[-w+6,t+14],[-w+6,t+7],[-3,t+7],[-3,t],[3,t],[3,t+7],[w-6,t+7],[w-3,t+14],[w,t+24],[w,b]];
+  if(solid){
+    polygon(g,body,"#22313c");
+    g.save();g.beginPath();body.forEach(([px,py],i)=>i?g.lineTo(px,py):g.moveTo(px,py));g.closePath();g.clip();
+    g.fillStyle="#b4c3df";g.fillRect(-w+1,t+1,2*w-2,h-2);
+    g.fillStyle="#f8f6e8";g.fillRect(-w+2,t+3,4,h-6);
+    g.fillStyle="#809cb6";g.fillRect(w-5,t+6,4,h-7);
+    g.fillStyle="#516d89";g.fillRect(w-2,t+12,2,h-14);
+    g.fillStyle="#ef8460";g.fillRect(-w+1,t+20,2*w-2,9);
+    g.fillStyle="#ab5a41";g.fillRect(w-5,t+20,4,9);
+    g.fillStyle="#ef8460";g.fillRect(-w+1,b-25,2*w-2,8);
+    g.fillStyle="#ffdf72";g.fillRect(-w+1,b-15,2*w-2,5);
+    g.fillStyle="#334a86";g.fillRect(-w*.5,t+7,w,9);g.fillStyle="#65e5e1";g.fillRect(-w*.5,t+7,w-2,3);
+    for(let yy=t+36;yy<b-28;yy+=19){g.fillStyle="#7b96b2";g.fillRect(-w+3,yy,2*w-6,2);g.fillStyle="#f2f5ef";g.fillRect(-w+3,yy+2,4,2)}
+    g.fillStyle="#4e667b";g.fillRect(-w+1,b-10,2*w-2,10);g.fillStyle="#9eb1c4";g.fillRect(-w+3,b-9,3,8);
+    g.restore();
+  }
+  line(body,solid?"#eeeef4":col,solid?1.35:1.8,true);
+  for(const d of[-1,1]){
+    if(booster){const fin=[[d*w,-pin-4],[d*(w+8),-pin-6],[d*(w+8),-pin+5],[d*w,-pin+3]];if(solid){polygon(g,fin,"#ffd66c");g.fillStyle="#e08a69";g.fillRect(d>0?w+3:-w-7,-pin+1,4,3)}line(fin,col,1.2,true)}
+    else{const wing=[[d*w,b-28],[d*(w+11),b-8],[d*(w+11),b],[d*w,b]];if(solid)polygon(g,wing,"#df7857");line(wing,col,1.3,true);line([[d*w,t+16],[d*(w+8),t+32],[d*w,t+34]],col,1.3);if(solid&&s.m==="tower")line([[d*w,-pin],[d*(w+5),-pin]],AM,3);}
+  }
+  if(legged(s))for(const d of[-1,1]){
+    const th=.05+legs*2.45,lx=d*(w+1+Math.sin(th)*25),ly=b-12-Math.cos(th)*25;
+    line([[d*w,b-12],[lx,ly]],col,2.5);
+    if(legs>0)line([[d*w,b-30],[(d*w+lx)/2,(b-12+ly)/2]],col,1.4);
+    if(legs>.95)line([[lx,ly],[lx+d*4,ly]],solid?AM:col,3);
+  }
+  if(solid){
+    for(const x2 of[-w/2,w/2]){polygon(g,[[x2-3,b+5],[x2-1.5,b],[x2+1.5,b],[x2+3,b+5]],"#bac9e7")}
+    if(s.burn){const f=s.exampleFlame??((22+Math.random()*24)*(.4+.6*s.burn));
+      polygon(g,[[-w+2,b+6],[w-2,b+6],[w-2,b+f*.42],[w*.45,b+f*.72],[0,b+f],[-w*.45,b+f*.72],[-w+2,b+f*.42]],"#d9613b");
+      polygon(g,[[-w*.53,b+6],[w*.53,b+6],[w*.53,b+f*.38],[0,b+f*.78],[-w*.53,b+f*.38]],"#ffa653");
+      polygon(g,[[-w*.25,b+6],[w*.25,b+6],[0,b+f*.48]],"#fff2a6");
+    }
+    if(showGuide&&s.m==="tower"&&s.state==="fly"){g.setLineDash([4,5]);line([[-w-12,-pin],[w+12,-pin]],AM,2);g.setLineDash([])}
+  }
+  g.restore()
+}
+const rocket=()=>{if(s.state!=="crash")craft(s.x,s.y,s.a,FG,true,s.legs||0)};
+/* A silent one-shot example with a held final frame. Only the craft renderer is
+   shared with the flight; its timeline never enters the flight simulation. */
+function drawExample(){
+  const g=dg,u=Math.min(demoWidth/288,demoHeight/148);
+  const [rx,ry]=bufferSize(demoBuffer,example.width,example.height);
+  const half=demoWidth/(2*u),bottom=demoHeight/u;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,demoBuffer.width,demoBuffer.height);
+  g.scale(demoBuffer.width/demoWidth,demoBuffer.height/demoHeight);g.fillStyle=skyInk(g,demoWidth,demoHeight,tgt);g.fillRect(0,0,demoWidth,demoHeight);
+  g.save();g.translate(demoWidth/2,demoHeight/2);g.scale(u,u);g.translate(0,-74);
+  const t=demoTime;
+  const p=Math.min(1,t/4),landed=p===1,rest=1-p;
+  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  const station=tgt==="station",tower=tgt==="tower",rock=tgt==="asteroid",water=tgt==="sea";
+  const vehicle=VEH[veh],k=station?.415:.49;
+  function stroke(pts,col,w=1.35,closed=false){
+    g.beginPath();for(const [x,y] of pts)g.lineTo(x,y);
+    if(closed)g.closePath();g.strokeStyle=col;g.lineWidth=w;g.stroke();
+  }
+  function rect(x,y,w,h,col,fill="#0e2938"){
+    g.fillStyle=fill;g.fillRect(x,y,w,h);g.strokeStyle=col;g.lineWidth=1.25;g.strokeRect(x,y,w,h);
+  }
+  g.lineJoin="round";
+  for(const [x,y,z,a] of stars){
+    pixelStar(g,(x-200)*half/260,74+(y/640-.5)*bottom,z*.64,a);
+  }
+  if(tgt==="moon"){g.save();g.translate(half*.73,34);g.scale(.61,.61);earth(0,0,g);g.restore()}
+  if(tgt==="asteroid")planet(g,-half*.66,32,19);
+  if(tgt==="sea")moonArt(g,-half*.73,32,18,true);
+  if(tgt==="tower")moonArt(g,Math.min(half-21,119),18,15);
+  if(tgt==="station"){g.save();g.translate(0,197);g.scale(2.38,2.38);earth(0,0,g,false);g.restore()}
+  let x=30,y=122,tilt=0;
+  if(tower){
+    y=67;
+    g.fillStyle="#364d60";g.fillRect(-half,138,half*2,bottom+148);g.fillStyle="#849aae";g.fillRect(-half,138,half*2,8);g.fillStyle="#4d6375";g.fillRect(-half,152,half*2,5);for(let xx=-half;xx<half;xx+=13){g.fillStyle="#5c768a";g.fillRect(xx,144,8,2)}
+    g.fillStyle="#cddbe9";g.fillRect(79,30,16,108);g.fillStyle="#7a95ad";g.fillRect(90,30,5,108);
+    stroke([[-half,138],[half,138]],"#a3c4e7");
+    for(let i=0;i<6;i++){g.fillStyle="#2a3d4e";g.fillRect(82,34+i*17,6,9);g.fillStyle="#db6a46";g.fillRect(90,34+i*17,5,4)}
+    stroke([[79,138],[79,30],[95,30],[95,138]],FG,1.8);
+    stroke([[87,30],[87,18]],FG);
+    polygon(g,[[10,138],[15,127],[45,127],[50,138]],"#7390a9");stroke([[15,127],[45,127]],WH,2);
+  }else if(station){
+    x=20;y=61;
+    g.save();g.translate(x,y);
+    rect(-75,-35,150,6,FG,"#b5c8e9");
+    for(const d of [-1,1]){
+      for(const off of [48,69]){
+        const left=d*off-8;
+        for(const row of [-60,-26]){
+          rect(left,row,16,24,"#ffdc72","#6c99c4");
+          for(let j=1;j<4;j++)stroke([[left,row+6*j],[left+16,row+6*j]],"#a4c6e8",.8);
+          stroke([[left+8,row],[left+8,row+24]],AM,.8);
+        }
+      }
+      for(const off of [22,30])rect(d*off-2.5,-28,5,14,DIM);
+    }
+    rect(-6,-56,12,48,FG,"#edf1f5");rect(-17,-49,34,8,FG);
+    rect(-19,-16,38,7,FG);rect(-4,-9,8,7,FG);rect(-10,-2,20,3,WH);
+    // The scripted approach shows red while manoeuvring, then green when stabilised.
+    pixelBeacon(g,0,-6,t,2.7,p>=.75);g.restore();
+  }else if(water){
+    const sw=SEA[sea],d=deck({t:t*1.35,phase:0,sea});
+    x+=d.x-DECK_X;y=112+(d.y-DECK_Y)*.66;tilt=d.a;
+    for(let layer=0;layer<2;layer++){
+      const pts=[];
+      for(let j=-half;j<=half+4;j+=4)pts.push([j,127+layer*9+(.8+sw.wave*.32)*Math.sin(j*.13+t*3+layer)]);
+      if(layer===0){
+        g.beginPath();for(const point of pts)g.lineTo(...point);
+        g.lineTo(half+4,bottom+148);g.lineTo(-half,bottom+148);g.closePath();
+        g.fillStyle="#33509c";g.fill();
+      }
+      stroke(pts,layer?DIM:FG,1.3);
+    }
+    const bx=-half*.62,by=127+(.8+sw.wave*.32)*Math.sin(bx*.13+t*3);
+    g.save();g.translate(bx,by);polygon(g,[[-5,1],[-3,-7],[3,-7],[5,1]],"#f0a94e");g.fillStyle="#e9eef0";g.fillRect(-2,-15,4,8);g.fillStyle="#ff5d43";g.fillRect(-2,-17,4,3);if(t%2<.35){g.fillStyle="#ffd6a2";g.fillRect(-2,-17,4,3)}g.restore();
+    g.save();g.translate(x,y);g.rotate(tilt);
+    g.beginPath();g.moveTo(-44,0);g.lineTo(44,0);g.lineTo(37,14);g.lineTo(-37,14);g.closePath();
+    g.fillStyle="#e7eef5";g.fill();g.strokeStyle=FG;g.stroke();stroke([[-40,7],[40,7]],"#e64a44",3);
+    stroke([[-40,0],[40,0]],AM,2.5);
+    for(const j of [-44,44])stroke([[j,0],[j,-6]],FG,2);
+    g.restore();
+  }else if(rock){
+    const R=94,a=(t-2.65)*.105,cy=205;
+    x=10+R*Math.sin(a);y=cy-R*Math.cos(a);tilt=a;
+    g.save();g.translate(10,cy);g.rotate(a);
+    const model={v:veh,pad:padSize},arc=padHalf(model)/ROCK.r;
+    const pts=[];
+    for(let j=-100;j<=100;j++){
+      const b=j*.022,r=R*rockRadius(model,b)/ROCK.r;
+      pts.push([r*Math.sin(b),-r*Math.cos(b)]);
+    }
+    lithoSurface(g,pts,-R,R,["#aac4d1","#7094ac","#35536b"],721);stroke(pts,MOON,1);
+    for(let i=-1;i<2;i++){
+      g.save();g.rotate(i*Math.PI/3);
+      g.beginPath();g.arc(0,0,R,-Math.PI/2-arc,-Math.PI/2+arc);g.strokeStyle=i===0?AM:WH;g.lineWidth=3;g.stroke();
+      inkCrater(g,32,-68,10,.63,.45);inkCrater(g,-15,-69,5,.59,-.2);inkCrater(g,18,-45,6,.62,.3);
+      g.restore();
+    }
+    g.restore();
+  }else{
+    const mars=tgt==="mars",col=mars?RUST:MOON,dim=mars?RUSTDIM:MOONDIM;
+    const w=padSize==="small"?23:43;
+    if(mars){
+      const far=[[-half,118],[-130,117],[-118,106],[-96,86],[-68,66],[-39,52],[-26,48],[-18,53],[10,53],[17,47],[37,53],[64,67],[94,87],[122,108],[half,117]];
+      olympus(g,far,bottom+50);
+    }else{
+      lunarHills(g,-half,half,126,47,22,bottom+50);
+      lunarHills(g,-half,half,132,22,55,bottom+50,true);
+    }
+    const surface=[[-half,105],[-117,123],[-80,111],[-51,116],[x-w,y],[x+w,y],[104,104],[128,113],[half,102]];
+    lithoSurface(g,[...surface,[half,bottom+80],[-half,bottom+80]],102,bottom+80,mars?["#ff8255","#cf4d57","#713726"]:["#a7c6d6","#779cb7","#3b5f7c"],15);stroke(surface,col,1.25);
+    for(const j of [-107,-69,98,139]){
+      inkCrater(g,j,132+5*Math.sin(j),10,.31);
+    }
+    if(mars){const rx=-95;roverArt(g,rx,contourY(surface,rx)-.5)}
+    stroke([[x-w,y],[x+w,y]],WH,3);
+    for(const j of [x-w,x+w]){stroke([[j,y],[j,y-9]],FG);g.fillStyle=AM;g.fillRect(j-1.6,y-11,3.2,3.2)}
+  }
+  // Align the pins, nose or feet with the target. Stay attached through the hold.
+  const lever=k*(station?-vehicle.h/2:tower?-vehicle.pin:vehicle.h/2+8);
+  const a=tilt*ease(p*1.65)-.21*Math.sin(Math.PI*ease(p*1.36));
+  const dx=(station?46:rock?61:94)*(1-ease(p*1.28));
+  const travel=station?31:tower?51:water||rock?44:56;
+  const dy=travel*rest*(1-.64*p);
+  const px=x-dx+Math.sin(a)*lever,py=y+(station?dy:-dy)-Math.cos(a)*lever;
+  const clampGap=10-8*ease((t-4)/.38);
+  function catchArm(dir){
+    const h=y+dir*clampGap;
+    polygon(g,[[79,h-2],[9,h-2],[15,h+5],[79,h+8]],"#d6dfe8");stroke([[43,h+3],[79,h+5]],"#db6a46",2);
+    stroke([[19,h],[41,h]],landed?FG:AM,2.5);
+  }
+  if(tower)catchArm(-1);
+  g.save();g.translate(px,py);g.scale(k,k);
+  const flicker=30+5*Math.sin(t*35)+3*Math.sin(t*54);
+  const flame=Math.min(flicker,station||tower?32:dy/k+6);
+  const demo={v:veh,m:tgt,burn:!landed&&flame>11&&(!station||p<.48)?1:0,exampleFlame:flame};
+  const ink=(pts,c,w,closed)=>stroke(pts,c,Math.max(w,1.18/k),closed);
+  paintCraft(g,ink,demo,0,0,a,FG,true,ease((p-.42)/.26),false);
+  g.restore();
+  if(tower)catchArm(1);
+  g.restore();
+  if(landed&&t<demoDuration){
+    const result=tower?"CAUGHT!":station?"DOCKED!":"LANDED!";
+    const resultSize=Math.max(15,Math.min(20,demoWidth*.052));
+    g.font='400 '+resultSize+'px "Rocket Pixel",monospace';
+    g.textBaseline="middle";g.textAlign="center";
+    g.lineJoin="round";g.strokeStyle="#0e2938";g.lineWidth=4;
+    g.strokeText(result,demoWidth/2,demoHeight/2);
+    g.fillStyle=FG;g.fillText(result,demoWidth/2,demoHeight/2);
+  }
+  blit(pen,demoBuffer,example.width,example.height);
+  // The held frame shows the player's personal best rather than the transient result.
+  if(t>=demoDuration){
+    const score=$("demoBest");
+    score.hidden=!score.textContent;
+    demoControl.setAttribute("aria-label",PLACES[tgt][0]+" successful landing demonstration"+(score.textContent?" — "+score.textContent:""));
+  }
+
+}
+
+function driftArrow(){
+  const vx=s.vx-targetMotion(s).vx,len=Math.min(60,Math.abs(vx)*1.6),d=Math.sign(vx);
+  if(Math.abs(vx)<3)return;
+  const x=s.x+d*(VEH[s.v].w+18),col=Math.abs(vx)>LVL[s.l].vx?RD:FG;
+  line([[x,s.y],[x+d*len,s.y]],col,2);line([[x+d*(len-6),s.y-5],[x+d*len,s.y],[x+d*(len-6),s.y+5]],col,2);
+}
+function draw(){
+  const [rx,ry]=bufferSize(pxBuffer,cv.width||1,cv.height||1);
+  g.setTransform(1,0,0,1,0,0);g.fillStyle=skyInk(g,pxBuffer.width,pxBuffer.height,s.m);g.fillRect(0,0,pxBuffer.width,pxBuffer.height);
+  g.setTransform(scale*rx,0,0,scale*ry,ox*rx,oy*ry);
+  for(const [x,y,z,a] of stars)pixelStar(g,x,y,z,a);
+  g.globalAlpha=1;
+  g.save();g.translate(0,-camY());backdrop();g.restore();
+  g.save();g.translate(-camX(),-camY());
+  if(surf(s))drawLand();else if(s.m==="sea")drawSea();else if(s.m==="station")drawStation();else if(s.m==="asteroid")drawRock();else tower();
+  if(s.m==="tower")arm(-9,DIM);
+  if(playing&&ghost){
+    const t=s.t*10,j=Math.floor(t),p=ghost.path[j],q=ghost.path[Math.min(j+1,ghost.path.length-1)];
+    if(p&&q){
+      const f=t-j,x=p[0]+(q[0]-p[0])*f,y=p[1]+(q[1]-p[1])*f,a=p[2]+wrap(q[2]-p[2])*f;
+      g.save();g.globalAlpha=.52;paintCraft(g,line,s,x,y,a,BLUE,false,p[3]||0,false);
+      text(challenge?challenge.name:"GHOST",x,y-VEH[s.v].h/2-8,BLUE,13);g.restore();
+    }
+  }
+  rocket();
+  if(s.m==="tower"){
+    arm(9,FG);
+    if(guides&&s.state==="fly"){const t=LVL[s.l].tol;dashed([[CX,ARM_Y-70],[CX,ARM_Y-12]],DIM);dashed([[CX-t,ARM_Y],[CX+t,ARM_Y]],AM,2)}
+  }
+  if(guides&&playing)driftArrow();
+  for(const p of bits){g.fillStyle=p.life>.9?AM:RD;g.fillRect(p.x,p.y,3,3)}
+  g.restore();
+  if(playing){
+    const goal=surf(s)?s.land.px:s.m==="sea"?deck(s).x:s.m==="station"?PORT.x:s.m==="asteroid"?ROCK.x:CX;
+    const name=surf(s)?"PAD":s.m==="sea"?"SHIP":PLACES[s.m][0],dx=Math.round(goal-s.x);
+    text(Math.abs(dx)<45?name+" HERE":dx>0?name+" "+dx+" ►":"◄ "+name+" "+(-dx),W/2,GROUND+34,AM);
+    if(s.wind){const v=windNow(s);text("WIND "+(v<0?"◄ ":"► ")+Math.abs(v).toFixed(1),W/2,22,DIM)}
+    if(challenge)text(ghost?"GHOST: "+challenge.name:"GHOST RUN ENDED",W/2,44,BLUE,14);
+    const d=danger(s);
+    text(d||"SAFE",150,s.m==="station"?560:385,d?(Math.floor(s.t*5)%2?RD:AM):"#87e6a3",32);
+  }
+  const resultY=s.m==="station"?440:90;
+  if(s.state==="caught"&&!shown&&endT>=.8){ // high up, clear of the rocket
+    text(s.m==="station"?"DOCKED!":s.m==="tower"?"CAUGHT!":"LANDED!",W/2,resultY,FG,56);
+    text("Score "+s.score+". Fuel left "+Math.round(s.fuel/s.tank*100)+"%.",W/2,resultY+34,FG,18);
+    const t=s.stars;
+    text((t.soft?"★":"☆")+" SOFT  "+(t.centred?"★":"☆")+" CENTRED  "+(t.fuel?"★":"☆")+" FUEL",W/2,resultY+64,AM,18);
+  }
+  if(s.state==="crash"&&!shown&&endT>=(boom===RUD?.65:1)){
+    text(boom,W/2,boom===RUD?362:385,RD,56);
+    if(boom===RUD)text("Rapid Unscheduled Disassembly",W/2,391,AM,18);
+    text(s.why,W/2,boom===RUD?421:415,FG,16);
+  }
+  if(paused)text("PAUSED",W/2,300,AM,48);
+  blit(screenContext,pxBuffer,cv.width,cv.height);
+}
+function hud(){
+  const L=LVL[s.l],flying=s.state==="fly",m=targetMotion(s),station=s.m==="station";
+  const set=(id,v,ok)=>{const e=$(id);e.textContent=v;e.style.color=ok?"#91f7df":"#ff8359"};
+  const vy=s.vy-(flying?m.vy:0),vx=s.vx-(flying?m.vx:0);
+  set("hAlt",Math.max(0,Math.round(height(s))),true);
+  set("hVy",Math.round(vy),!flying||(station?-vy<=L.vy*.6:vy<=L.vy));
+  set("hVx",Math.round(vx),!flying||Math.abs(vx)<=L.vx);
+  const d=Math.round(wrap(s.a-(flying?m.a:0))*180/Math.PI);set("hAng",d+"°",!flying||Math.abs(d)<=L.ang+(s.m==="asteroid"?8:0));
+  const f=Math.round(s.fuel/s.tank*100);set("hFuel",f,f>25);
+}
+return {draw,drawExample,hud};
+})(),
   "80s":(()=>{
 const FG="#5dff9b",DIM="#1f7a49",AM="#ffc14d",RD="#ff5a4d",WH="#d8fff0",RUST="#ff8a4d",RUSTDIM="#8a4a2a",MOON="#d5e2dc",MOONDIM="#55665f",BLUE="#6fc3ff";
 const sky=seeded(2026),stars=Array.from({length:110},()=>{const z=sky();
@@ -1882,6 +2564,7 @@ function frame(now){
   input.half=held.left.size>0||held.right.size>0; // side buttons fire at half power
   if(!paused&&!exampleActive){
     if(playing){
+      RR.capture(dt,input);
       step(s,input,dt);
       while(rec.length<=s.t*10&&rec.length<MAX_REPLAY_FRAMES)rec.push([Math.round(s.x),Math.round(s.y),+s.a.toFixed(2),+(s.legs||0).toFixed(2),s.burn]);
       const f=s.fuel/s.tank;
@@ -1998,6 +2681,7 @@ function enterPilot(name,remember){
   }
   document.activeElement?.blur();
   openPilot();
+  if(name)void RR.flush(name);
 }
 $("callsign").oninput=clearNameError;
 $("callsign").onfocus=e=>e.target.select();
@@ -2038,6 +2722,7 @@ asteroid:'<path d="M10 16L19 5 31 3 41 9 46 21 37 31 22 33 12 26Z" fill="#b9a783
 career:'<path d="M28 2L45 8V17Q45 27 28 34Q11 27 11 17V8Z" fill="#a7824c" stroke="#f0d7a2" stroke-width="1.6"/><path d="M28 6l12 5v6q0 8-12 13z" fill="#d6b479"/><path d="M20 17l8-6 8 6M20 23l8-6 8 6" fill="none" stroke="#f0e2c0" stroke-width="2" stroke-linecap="round"/>'};
 const originalMissionMark=k=>'<svg viewBox="0 0 56 36" aria-hidden="true">'+illustrated[k]+'</svg>';
 const mark=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${k==="play"?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[k]}"/></svg>`;
+const pixel90Mark=k=>`<svg viewBox="0 0 48 28" aria-hidden="true"><image href="pixel90/${k}.png" width="48" height="28" style="image-rendering:pixelated"/></svg>`;
 const panel=document.querySelector(".pilotPanel"),hub=$("hub"),playArea=$("home");
 hub.after(playArea);
 const prefKey=()=>scoreKey("rr-options");
@@ -2074,8 +2759,8 @@ function showPage(name,html){
   $("lobby").scrollTop=0;hub.focus({preventScroll:true});
 }
 function showPlay(){
-  showPage("missions",'<div class="bar"><h2>'+mark("profile")+(pilot||"GUEST")+'</h2><button data-action="home">CHANGE PILOT</button></div>');
-  playArea.hidden=false;hub.append(playArea);
+  showPage("missions",'<div class="bar"><h2>'+mark("profile")+(pilot||"GUEST")+'</h2><button data-action="home">CHANGE PILOT</button></div><p id="rrOnlineStatus" class="boardNotice" role="status" hidden></p>');
+  RR.display();playArea.hidden=false;hub.append(playArea);
 }
 // Read the new records and retain eligible scores from the old profile format.
 const fmt=n=>n.toLocaleString("en-IE");
@@ -2112,25 +2797,35 @@ function boardRows(m,filter,names=[...pilots,""]){
     return records[0]?{name,record:records[0],mission:m}:null;
   }).filter(Boolean).sort((a,b)=>b.record.score-a.record.score||a.name.localeCompare(b.name)).slice(0,10);
 }
-let fromPlay=false,boardFilter="overall",boardChallenges=[];
+let fromPlay=false,boardFilter="overall",boardChallenges=[],boardRequest=0;
 function leaderboard(tab="overall",preserve=false){
   if(!["overall","cadet","pilot"].includes(tab))tab="overall";
+  const request=++boardRequest;
+  renderLeaderboard(tab,preserve,null,"loading");
+  if(pilot)void RR.flush(pilot);
+  RR.board(tab).then(rows=>{
+    if(request===boardRequest&&$("lobby").dataset.view==="leaderboards")renderLeaderboard(tab,true,rows,"online");
+  }).catch(()=>{
+    if(request===boardRequest&&$("lobby").dataset.view==="leaderboards")renderLeaderboard(tab,true,null,"offline");
+  });
+}
+function renderLeaderboard(tab,preserve,onlineRows,mode){
   boardFilter=tab;boardChallenges=[];
   const scroll=preserve?$("lobby").scrollTop:0;
   const options=[["overall","OVERALL"],["cadet","CADET"],["pilot","PILOT"]];
   const head='<div class="bar"><button data-action="back">BACK</button><h2>'+mark("board")+'LEADERBOARD</h2></div>'+
-    '<p class="boardNotice"><strong>THIS DEVICE</strong> · Worldwide scores are not connected yet.</p>'+
+    '<p class="boardNotice" role="status">'+(mode==="online"?'<strong>WORLDWIDE</strong> · Verified scores':mode==="loading"?'<strong>THIS DEVICE</strong> · Loading worldwide scores…':'<strong>OFFLINE</strong> · This device only')+'</p>'+
     '<div class="tabs" role="group" aria-label="Filter rankings by difficulty">'+options.map(([id,text])=>'<button data-tab="'+id+'" aria-pressed="'+(id===tab)+'">'+text+'</button>').join("")+'</div>';
   let body="";
   for(const m of boardMissions){
     if(m==="tower")body+='<h2 class="recordsHeading">MISSION BEST</h2>';
-    const label=m==="career"?"CAREER BEST":PLACES[m][0],list=boardRows(m,tab);
+    const label=m==="career"?"CAREER BEST":PLACES[m][0],list=onlineRows===null?boardRows(m,tab):onlineRows.filter(r=>r.mission===m);
     body+='<section class="recordBoard" aria-label="'+label+'"><h3>'+mark(m==="career"?"board":m)+label+'<span>TOP 10</span></h3>'+
       '<div class="recordGrid recordHeader"><span>#</span><span>PILOT</span><span>SCORE</span><span>GHOST</span></div>';
     if(!list.length)body+='<p class="recordEmpty">No scores yet.</p>';
     let rank=0;
     list.forEach((entry,i)=>{
-      const {name,record}=entry,canPlay=recordHasGhost(record);
+      const {name,record}=entry,canPlay=!!entry.onlineId||recordHasGhost(record);
       if(!i||record.score!==list[i-1].record.score)rank=i+1;
       const id=boardChallenges.length;boardChallenges.push(entry);
       const display=name||"GUEST",difficulty=record.level==="pilot"?"PILOT":"CADET";
@@ -2140,12 +2835,30 @@ function leaderboard(tab="overall",preserve=false){
     });
     body+='</section>';
   }
+  const activeTab=document.activeElement?.dataset?.tab;
   showPage("leaderboards",head+body+'<p class="note">Best score per pilot in each section. Ghosts use the recorded flight conditions.</p>');
+  if(activeTab)hub.querySelector('[data-tab="'+activeTab+'"]')?.focus({preventScroll:true});
   $("lobby").scrollTop=scroll;
 }
-function launchChallenge(id){
-  const entry=boardChallenges[id];
-  if(!entry||!recordHasGhost(entry.record)||!VEH[entry.record.craft]||!LVL[entry.record.level])return;
+async function launchChallenge(id){
+  let entry=boardChallenges[id];
+  if(!entry)return;
+  if(entry.onlineId){
+    const req=boardRequest,button=hub.querySelector('[data-challenge="'+id+'"]');
+    if(button)button.disabled=true;
+    try{
+      const payload=await RR.ghost(entry.onlineId);
+      if(req!==boardRequest||$("lobby").dataset.view!=="leaderboards")return;
+      if(payload.name!==entry.name||payload.mission!==entry.mission)throw new Error("Replay changed");
+      entry=payload;
+    }catch{
+      if(req===boardRequest&&$("lobby").dataset.view==="leaderboards"){
+        if(button)button.disabled=false;
+        const notice=hub.querySelector(".boardNotice");if(notice)notice.textContent="Replay unavailable. Please try again.";
+      }return;
+    }
+  }
+  if(!recordHasGhost(entry.record)||!VEH[entry.record.craft]||!LVL[entry.record.level])return;
   const {record,mission,name}=entry;
   if(!fromPlay){pilot="";let opts=loadRecord(prefKey());muted=opts?.muted===true;guides=opts?.guides!==false;ghostOn=opts?.ghostOn!==false;updateSound()}
   challenge={record,name:name||"GUEST"};
@@ -2189,7 +2902,8 @@ $("missionScores").insertAdjacentHTML("afterbegin",mark("board"));
 const skinKey="rr-visual-skin";
 const skins={
   "50s":{label:"50's Skin",brand:$("brand").innerHTML,launch:$("launchArt").innerHTML,style:"skin50Style",missionMark:originalMissionMark},
-  "80s":{label:"80's Skin",brand:$("brand80").innerHTML,launch:$("launch80").innerHTML,missionMark:mark,init:titleArt80}
+  "80s":{label:"80's Skin",brand:$("brand80").innerHTML,launch:$("launch80").innerHTML,missionMark:mark,init:titleArt80},
+  "90s":{label:"90's Skin",brand:$("brand90").innerHTML,launch:$("launch90").innerHTML,style:"skin90Style",missionMark:pixel90Mark}
 };
 function applySkin(id,remember=true){
   if(!Object.hasOwn(skins,id))id="50s";
@@ -2198,7 +2912,7 @@ function applySkin(id,remember=true){
   for(const entry of Object.values(skins))if(entry.style)$(entry.style).media=entry===skin?"all":"not all";
   $("brand").innerHTML=skin.brand;$("launchArt").innerHTML=skin.launch;
   $("skyField").replaceChildren();skin.init?.();
-  $("version").textContent="ALPHA 0.3 · "+skin.label.toUpperCase();
+  $("version").textContent="ALPHA 0.4 TEST · "+skin.label.toUpperCase();
   for(const button of $("skinOptions").children)button.setAttribute("aria-pressed",button.dataset.skin===id);
   for(const button of $("places").children)button.innerHTML=skin.missionMark(button.dataset.m)+PLACES[button.dataset.m][0];
   $("career").innerHTML=skin.missionMark("career")+"CAREER";
@@ -2211,7 +2925,7 @@ for(const [id,skin] of Object.entries(skins)){
   button.onclick=()=>applySkin(id);
   $("skinOptions").append(button);
 }
-applySkin(store.get(skinKey),false);
+applySkin(store.get(skinKey)==="60s"?"90s":store.get(skinKey),false);
 showLobby();
 requestAnimationFrame(frame);
 </script>
