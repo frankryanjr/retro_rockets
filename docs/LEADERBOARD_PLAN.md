@@ -15,7 +15,6 @@ Career ranking: Score is the sum of mission scores, plus 500 per spare life on c
 Submitted on Career Complete or Game Over. Show craft, level (Pilot scores double), missions completed and version.
 
 ## To decide
-2. One board, or separate Cadet and Pilot boards?
 3. Is account recovery across devices needed?
 4. Check Supabase free-plan capacity before creating a second project.
 
@@ -24,3 +23,6 @@ New HTML project under Stargazerman, slug `retro-rockets` if free. Upload the ap
 
 ## Ghost racing (requested 25 December 2026)
 Each ranked entry should offer a playable ghost of that run. Proposed implementation: store versioned replay data and mission settings with scores; render a non-colliding translucent rocket, matching recorded conditions. Career replays should retain each mission's flight. Decide difficulty/craft grouping, sea-state comparability, replay validation and storage limits before implementation.
+
+## Leaderboard filters (approved 25 December 2026)
+Three buttons: Overall, Cadet, Pilot. Overall combines both difficulties and is the proposed default. Selecting a filter updates career top 10 and all six mission top 10 sections in place. Ghost playback remains available in every filter. Existing score weighting remains unchanged unless separately approved.
