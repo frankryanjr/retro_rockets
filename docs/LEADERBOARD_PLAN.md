@@ -8,17 +8,19 @@ Same pattern as Dob Defender, fully separate from it.
 - Browser key `retrorockets.player.v1`
 - One unique ID per run, so a retry can't create a duplicate
 - Server-side score limits and rate limiting; row-level security on
-- Top 50, ten per page
+- Top 10 career best scores, followed by top 10 mission best scores for each location: Tower, Drone Ship, Moon, Mars, Station, Asteroid.
 
 ## Proposed ranking
-Career runs only. Score is the sum of mission scores, plus 500 per spare life on completion.
+Career ranking: Score is the sum of mission scores, plus 500 per spare life on completion.
 Submitted on Career Complete or Game Over. Show craft, level (Pilot scores double), missions completed and version.
 
 ## To decide
-1. Career only, or also a board per location?
 2. One board, or separate Cadet and Pilot boards?
 3. Is account recovery across devices needed?
 4. Check Supabase free-plan capacity before creating a second project.
 
 ## itch.io
 New HTML project under Stargazerman, slug `retro-rockets` if free. Upload the approved file as `index.html`.
+
+## Ghost racing (requested 25 December 2026)
+Each ranked entry should offer a playable ghost of that run. Proposed implementation: store versioned replay data and mission settings with scores; render a non-colliding translucent rocket, matching recorded conditions. Career replays should retain each mission's flight. Decide difficulty/craft grouping, sea-state comparability, replay validation and storage limits before implementation.
