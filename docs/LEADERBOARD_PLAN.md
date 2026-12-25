@@ -26,3 +26,6 @@ Each ranked entry should offer a playable ghost of that run. Proposed implementa
 
 ## Leaderboard filters (approved 25 December 2026)
 Three buttons: Overall, Cadet, Pilot. Overall combines both difficulties and is the proposed default. Selecting a filter updates career top 10 and all six mission top 10 sections in place. Ghost playback remains available in every filter. Existing score weighting remains unchanged unless separately approved.
+
+## Ghost control (approved 25 December 2026)
+Use a ghost-shaped icon instead of the triangular/circular play icon, retaining the PLAY label. Apply consistently to career and all mission leaderboard entries across Overall, Cadet and Pilot filters. Provide an accessible label identifying the selected pilot's ghost.
