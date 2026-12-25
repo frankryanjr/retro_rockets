@@ -1,5 +1,15 @@
 # Changelog
 
+## Alpha0.3 (25 December 2026)
+Approved for promotion to `main/index.html`; immutable archive `releases/retro-rockets-alpha0.3.html`.
+- Select either the finished 50's Skin or original 80's Skin on the main screen. Preference saved on the same browser, with 50's as the initial default.
+- One shared gameplay engine and scoring/replay system; switching does not reset pilot data or change flight mechanics.
+- Back button and saved Sound ON/OFF toggle on mission selection; audio is shared across skins.
+- Station beacon flashes green when safe and red when speed, drift or tilt gives a flight warning, in both skins. The demonstration changes to green on the stabilised approach.
+- Embedded fonts and their license notices; no network font dependency.
+- Only those two skins are included. 60's skin remains a design concept.
+- Both menus, mission setup and launch were browser-tested; preference persistence tested after reload. The production variant differs from the tested build only in the displayed version labels.
+
 ## Alpha0.2 (25 December 2026)
 Approved and promoted to `main/index.html`; archived unchanged as `releases/retro-rockets-alpha0.2.html`.
 - Redesigned mobile-friendly retro arcade menu with six single-mission tiles followed by a career tile and leaderboards.
