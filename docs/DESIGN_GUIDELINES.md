@@ -24,3 +24,7 @@ Previous chat reported a redesigned private preview at https://retro-rockets-alp
 
 ## Proposed review checklist
 Test on Android and desktop: control reach, readable instruments, warnings, retry, career progression, accessibility and existing gameplay. Preserve approved release files; obtain user approval before promoting a new release.
+
+## 25 December 2026 — requested changes
+- Landing demos autoplay and loop continuously; remove progress line and pause demo button. Consider reduced-motion preferences separately.
+- Leaderboard: career top 10 first, then mission top 10 for Tower, Drone Ship, Moon, Mars, Station and Asteroid. Offer playable ghosts of ranked runs. See LEADERBOARD_PLAN.md.
