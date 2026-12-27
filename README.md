@@ -1,35 +1,25 @@
-# Retro Rockets
+# Retro Rockets — Alpha 0.7
 
-A retro rocket lander game for phone and desktop browsers, with interchangeable visual skins. One HTML file, no build step.
+A retro rocket-landing arcade game with six landing missions, Career mode and the Asteroids deep-space expedition.
 
-Repository: `frankryanjr/retro_rockets`
+**[Play the current production game](https://retro-rockets-atomic-space-race.early-wood-3287.chatgpt.site)**
 
-## Play
-Download `index.html` and open it in a browser. Choose **50's Skin** or **80's Skin** on the opening screen. The selected look is remembered on the same browser; missions, controls, pilot data, scores and ghosts are shared.
+## Current release (27 December 2026)
 
-## Controls
-- Phone: ▲ is full thrust. ◄ ► tilt with half thrust.
-- Keyboard: arrows or A/D to tilt, up, W or space to thrust, P or Esc to pause.
+- 50s illustrated science-book, 80s vector arcade and 90s pixel skins; identical controls, physics and scoring.
+- Career and Flight Log: six ranks, 60 achievements, 198 skin-specific mission and rank insignia images.
+- Worldwide verified landing/Career leaderboard, local Asteroids cargo scores, Friends filter and personal Challenges.
+- Original six landing missions now have timers and double fuel burn. Asteroids adds 5,000 km Deep Space checkpoints, cargo, hazards and power-ups.
 
-## Current release: Alpha0.3
-- 50's Skin: approved dark, illustrated Atomic Age design.
-- 80's Skin: original green-vector arcade graphics, pixel title and Courier-style lettering.
-- More visual skins can be added independently of the gameplay engine.
+## Repository layout
 
-## What's in it
-- Locations: Tower, Drone Ship (calm, choppy, stormy), Moon, Mars, Station, Asteroid
-- Career mode: all six in order, three lives
-- Booster or Orbiter, Cadet or Pilot, stars, ghost replay, guide lines
+- `dist/`: canonical complete static game and assets. Serve with `python3 -m http.server 8000 --directory dist`. The root `index.html` and its runtime assets mirror this build for convenient GitHub Pages/static hosting.
+- `releases/alpha0.7/`: immutable complete game snapshot. Existing Alpha 0.1–0.3 HTML snapshots remain untouched.
+- `scripts/draw-patches.py`: reproducible badge and rank artwork generator (Pillow).
+- `supabase/`: existing Retro Rockets migration and Edge Function/verifier source. No database or backend changes in Alpha 0.7; do not redeploy migrations simply to update the game.
+- `tests/`: eight automated Node test suites. Run `for t in tests/*.cjs tests/*.mjs; do node "$t" || exit; done`.
+- `docs/`: current state, release history, skin guidelines, leaderboard architecture, and release workflow.
 
-## Files
-| Path | Purpose |
-|---|---|
-| `index.html` | Current game |
-| `releases/` | Approved builds, never edited |
-| `docs/CURRENT_STATE.md` | Where things stand and what's next |
-| `docs/CHANGELOG.md` | History |
-| `docs/SKINS.md` | Visual skin architecture and approved designs |
-| `FONT-LICENSES.txt` | Notices for embedded fonts |
-| `docs/WORKFLOW.md` | How changes get made and released |
-| `docs/LEADERBOARD_PLAN.md` | Worldwide leaderboard and itch.io plan |
-| `docs/DOB_DEFENDER_REFERENCE.md` | Handover describing the working Dob Defender setup |
+For itch.io, ZIP the contents of `dist/` (put `index.html` at the ZIP root), not just the HTML file. The public game is hosted on ChatGPT Sites; publishing to GitHub Pages or itch.io is a separate action.
+
+Player data is not keyed by skin. Flight Log, friend names, personal challenges and Asteroids scores remain device-local for now. Named landing/Career scores use the existing Supabase service. Guest play does not register online. The patch gallery is an unlinked design reference and reveals secret patch art.

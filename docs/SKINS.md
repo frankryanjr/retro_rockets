@@ -1,11 +1,7 @@
 # Visual skins
 
-Alpha0.3 ships two selectable visual skins. One physical simulation, set of controls, pilot roster, score/replay storage, leaderboards and audio system serves both skins. The main screen generates its choices from the skin registry. `rr-visual-skin` is a device-local setting.
+Three approved skins ship in Alpha 0.7: 50s (illustrated science annual), 80s (green vector/Courier arcade), 90s (blue/teal/orange native pixel arcade). The 60s concept was not approved.
 
-- **50's Skin**: approved dark illustrated science-annual aesthetic; cream/gold lettering, muted navy backgrounds, coloured craft and mission artwork. Preserved from the approved 50's playtest.
-- **80's Skin**: original Alpha0.2 green vector cabinet, pixel lettering, Courier-style type and amber highlights. Both skins share Back/audio controls and the green/red docking beacon safety logic.
-- **60's Skin**: concept only, not yet implemented.
+The same physics, controls, score keys, pilot data, and Flight Log apply to every skin. Preference is saved locally in `rr-visual-skin`.
 
-## Add future skins
-
-In `index.html`, register the visual renderer in `renderers` (draw, drawExample and hud), the theme CSS sheet and title/launch artwork in `skins`, and the corresponding mission icon renderer. The skin picker is generated from `skins`; retain existing title/launch artwork IDs. Keep physics, scoring, demo timing, controls, data storage and station safety shared. Test on a private build before promoting and archiving a new release. Keep approved archived skin builds immutable.
+In `dist/index.html`, register renderer (draw, drawExample, hud), CSS, title/launch artwork and mission icons in the shared skin registry. `dist/ascent-art.js` covers Asteroids. `dist/patches/` contains the 60 achievement and six rank treatments per skin; regenerate artwork with `python scripts/draw-patches.py`. `dist/patch-gallery.html` is an unlinked design review (contains secret patch spoilers). All visuals are original, and no skin affects scoring. Test all three skins before any production change.

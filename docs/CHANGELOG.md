@@ -1,5 +1,22 @@
 # Changelog
 
+## Alpha 0.7 (27 December 2026)
+- Flight Log beside Career, six rank milestones, 60 gameplay-earned patches, seven categories, and skin-specific artwork (198 PNGs total).
+- Stats include flights, landings/docks, flight time and mission evidence; eligible old records are imported without inventing historical stats.
+- Worldwide / Friends / Challenges leaderboard scopes. Friends filtering and personal score targets stay local, while original online service remains active.
+- Production deployment version 13; full source, tests and static snapshot archived.
+
+## Alpha 0.6
+- Landing and cumulative Career flight timers; double thrust fuel consumption; proof format 2, with format 1 still accepted.
+
+## Alpha 0.5
+- Asteroids deep-space expedition: cargo, shields, left/right controls, independent staging, progressively harder hazards, UFOs, docking every 5,000 km, wormholes and teleporting rifts, force-field and laser power-ups.
+
+## Alpha 0.4
+- Approved 90s pixel skin added alongside 50s and 80s; 60s concept discarded.
+- Connected worldwide landing and Career leaderboard via Supabase; per-pilot bests and recorded flight ghosts. Skins remain cosmetic.
+
+
 ## Alpha0.3 (25 December 2026)
 Approved for promotion to `main/index.html`; immutable archive `releases/retro-rockets-alpha0.3.html`.
 - Select either the finished 50's Skin or original 80's Skin on the main screen. Preference saved on the same browser, with 50's as the initial default.
