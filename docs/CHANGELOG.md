@@ -1,5 +1,12 @@
 # Changelog
 
+## Alpha 0.8 (28 December 2026)
+- Continuous Flight School: seven interactive exercises using real flight physics, simple typed instructions, pulsing controls and HUD guidance, automatic progression, inline retries and per-pilot resume.
+- Unlimited practice fuel; no ranked scores, replays or ordinary flight statistics. Graduate patch in all three skins (61 achievements and six ranks, 201 PNGs total).
+- Six Landing Missions are separated from Game Modes (Asteroids); Career and Flight Log remain paired.
+- Existing production online score adapter and database unchanged; Flight School and Asteroids remain local. Nine test suites passed, public Flight School and Worldwide leaderboard verified.
+- Production deployment version 14, immutable static snapshot archived under `releases/alpha0.8/`.
+
 ## Alpha 0.7 (27 December 2026)
 - Flight Log beside Career, six rank milestones, 60 gameplay-earned patches, seven categories, and skin-specific artwork (198 PNGs total).
 - Stats include flights, landings/docks, flight time and mission evidence; eligible old records are imported without inventing historical stats.

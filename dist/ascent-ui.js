@@ -1,6 +1,6 @@
 /* Integration layer for the independent endurance mode. No online submissions. */
 const AsteroidsUI=(()=>{
-  let active=false,state=null,phase="setup",demo=0,demonstrated=false,demoState=null,demoNeeds=true,newBest=false,legStartTime=0;
+  let active=false,practice=false,practiceWaiting=false,state=null,phase="setup",demo=0,demonstrated=false,demoState=null,demoNeeds=true,newBest=false,legStartTime=0;
   const labels=["HEIGHT","DROP","DRIFT","TILT","FUEL"];
   const crashTitles=Object.freeze({"ASTEROID COLLISION":"ASTEROID IMPACT!","SPACE DEBRIS COLLISION":"DEBRIS IMPACT!","ALIEN CRAFT COLLISION":"UFO COLLISION!","UFO LASER HIT":"UFO LASER HIT!"});
   const ascentLabels=["DIST KM","SPEED","CF-252","SHIELD","FUEL"];
@@ -143,10 +143,15 @@ const AsteroidsUI=(()=>{
     demo=demonstrated?4.5:demo;demoNeeds=true;demoState=demoModel(demo);updateHud(AscentCore.create(lvl));
     setThrusterSound(0);
   }
-  function enter(){active=true;document.documentElement.classList.add("ascentActive");hudLabels(ascentLabels);$("lft").setAttribute("aria-label","Steer left");$("rgt").setAttribute("aria-label","Steer right");setup()}
+  function enter(){practice=false;active=true;document.documentElement.classList.add("ascentActive");hudLabels(ascentLabels);$("lft").setAttribute("aria-label","Steer left");$("rgt").setAttribute("aria-label","Steer right");setup()}
+  function enterPractice(){
+    practice=true;practiceWaiting=true;active=true;document.documentElement.classList.add("ascentActive");hudLabels(ascentLabels);
+    $("lft").setAttribute("aria-label","Steer left");$("rgt").setAttribute("aria-label","Steer right");
+    state=FlightSchool.ascentState();showStation(false);beginFlight();
+  }
   function leave(){
     if(!active)return;
-    active=false;showStation(false);hideField();playing=false;phase="setup";state=null;document.documentElement.classList.remove("ascentActive");
+    active=false;practice=false;showStation(false);hideField();playing=false;phase="setup";state=null;document.documentElement.classList.remove("ascentActive");
     hudLabels(labels);$("lft").setAttribute("aria-label","Tilt left");$("rgt").setAttribute("aria-label","Tilt right");$("hAlt").classList.remove("longDistance");$("toggles").hidden=false;$("help").hidden=false;$("snd").hidden=false;$("ascentResult").hidden=true;
     demoControl.setAttribute("aria-label","Landing demonstration");$("setup").hidden=true;
     setThrusterSound(0);
@@ -217,15 +222,17 @@ const AsteroidsUI=(()=>{
     }
     if(!state)return;
     if(phase==="flight"&&!paused){
+      if(practice&&practiceWaiting){const steer=screenInput(i,0);if(!steer.left&&!steer.right){AscentArt.paint(cv,state,activeSkin);updateHud(state);refreshPower(state);return}practiceWaiting=false;}
       const previous=state.phase,oldHits=state.impacts,oldFired=state.fired,oldLaserHits=state.laserHits,oldRifts=state.riftCount,oldDock=state.dockTime||0;
       // Advance in bounded substeps so frame-rate drops do not slow the ascent disproportionately.
-      state.pickupCue=false;let remaining=elapsed;while(remaining>1e-6&&state.phase!=="crash"){const sub=Math.min(1/60,remaining);AscentCore.step(state,screenInput(i,sub),sub);remaining-=sub}
+      state.pickupCue=false;let remaining=elapsed;while(remaining>1e-6&&state.phase!=="crash"){const sub=Math.min(1/60,remaining);AscentCore.step(state,screenInput(i,sub),sub);if(practice)state.fuel=100;remaining-=sub}
       if(previous!=="space"&&state.phase==="space"){beep(540,0,.1);beep(830,.13,.14)}
       if(previous==="space"&&state.phase==="docking")release();
       if(oldDock<AscentCore.CONTACT_TIME&&state.dockTime>=AscentCore.CONTACT_TIME)dockSound();
       if(state.delivered&&oldDock<AscentCore.CONTACT_TIME+1.1&&state.dockTime>=AscentCore.CONTACT_TIME+1.1){voice("sine",440,550,.055,.025,.22);voice("sine",660,880,.036,.025,.23,.09)}
       laserSound(state);
-      if(state.phase==="docked")arrive();
+      if(practice&&FlightSchool.ascentTick(state)){phase="practiceDone";state.burn=state.sideBurn=0;hideField()}
+      else if(state.phase==="docked")arrive();
       else if(state.phase==="crash")finish();
       else if(state.impacts>oldHits)shieldThud();
       if(state.pickupCue)pickupSound();
@@ -249,5 +256,5 @@ const AsteroidsUI=(()=>{
     for(const ev of ["pointerup","pointercancel","lostpointercapture"])cv.addEventListener(ev,steerEnd);
     cv.addEventListener("contextmenu",e=>{if(active)e.preventDefault()});
   }
-  return {get active(){return active},enter,leave,setup,start,tick,init,usePowerup,resetControls};
+  return {get active(){return active},enter,enterPractice,leave,setup,start,tick,init,usePowerup,resetControls};
 })();

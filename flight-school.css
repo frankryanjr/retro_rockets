@@ -1,0 +1,42 @@
+/* Shared geometry; palette follows the existing approved skins. */
+#hub #schoolTile{width:100%;margin:0 0 16px;justify-content:flex-start;min-height:56px;padding:8px 13px;background:var(--log-panel);border-color:var(--log-accent);color:var(--log-accent);text-align:left}
+#schoolTile img{width:43px;height:43px;object-fit:contain;flex-shrink:0}#schoolTile span{display:grid;gap:3px;flex:1}
+#schoolTile strong{font:inherit}#schoolTile small{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0;color:var(--log-text)}
+#hub .modeTitle{margin-top:14px}#gameModes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tile-gap)}
+#hub #gameModes button{grid-column:1/-1;width:100%;height:64px;min-height:64px;gap:12px;justify-content:flex-start;padding-inline:16px;background:var(--log-panel);color:var(--log-text);border-color:var(--log-border)}
+#hub #gameModes button svg{width:56px;height:40px;color:var(--log-accent)}#hub #gameModes button span{font-size:clamp(15px,4.2vw,20px)}
+html[data-skin="90s"] #schoolTile img{image-rendering:pixelated}
+#schoolBrief,#schoolResult{--school-bg:#071b13;--school-border:#39785c;--school-fg:#d9ffec;--school-accent:#ffcc74}
+html[data-skin="50s"] :is(#schoolBrief,#schoolResult){--school-bg:#172e3b;--school-border:#587e84;--school-fg:#f2e4c8;--school-accent:#edc379}
+html[data-skin="90s"] :is(#schoolBrief,#schoolResult){--school-bg:#16374d;--school-border:#638da7;--school-fg:#e3f2f7;--school-accent:#ffda76}
+#schoolBrief{position:absolute;z-index:3;top:44px;left:8px;right:8px;padding:10px 12px;background:var(--school-bg);color:var(--school-fg);border:1px solid var(--school-border);border-radius:5px;pointer-events:none}
+#schoolBrief.lower{top:auto;bottom:8px}
+.schoolBriefHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#schoolBrief strong{font-size:clamp(11px,3.2vw,14px);color:var(--school-accent)}
+#schoolProgress{display:flex;gap:4px;align-items:center}
+#schoolProgress span{width:7px;height:7px;border-radius:50%;border:1px solid var(--school-border)}
+#schoolProgress span.current{background:var(--school-accent);border-color:var(--school-accent)}
+#schoolProgress span.passed{background:#75e8b0;border-color:#75e8b0}
+#schoolBrief p{margin:7px 0 0;min-height:1.35em;font:700 clamp(16px,4.6vw,20px)/1.3 system-ui,sans-serif;letter-spacing:0}
+#schoolBrief.typing #schoolBriefText::after{content:"";display:inline-block;width:2px;height:.85em;margin-left:4px;vertical-align:-.02em;background:var(--school-accent);animation:schoolCaret .8s step-end infinite}
+#schoolBrief.passed{border-color:#75e8b0}
+#schoolBrief.passed p{color:#75e8b0}
+.schoolSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#schoolRetryActions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;pointer-events:auto}
+#schoolRetryActions button{font-size:14px;min-height:44px;padding:8px 14px}
+#schoolAgain{color:#13242a;background:var(--school-accent);border-color:var(--school-accent)}
+#app.schoolActive .schoolCue{outline:2px solid #ffd478;outline-offset:-2px;animation:schoolGlow 1.25s ease-in-out infinite}
+#app.schoolActive #hud .schoolCue{display:inline-block;border-radius:4px;outline-offset:3px}
+#app.schoolActive #pad .schoolCue{position:relative;z-index:1}
+#schoolSteerCue{position:absolute;pointer-events:none;z-index:2;left:6%;top:48%;color:#ffd478;font-size:clamp(26px,8vw,42px);line-height:1;animation:schoolSteer 1.25s ease-in-out infinite;text-shadow:0 2px 6px #000}
+#schoolSteerCue.right{left:auto;right:6%}
+@keyframes schoolGlow{0%,100%{box-shadow:0 0 2px #ffd47833}50%{box-shadow:0 0 15px 3px #ffd478ad}}
+@keyframes schoolSteer{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes schoolCaret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#app.schoolActive .schoolCue,#schoolSteerCue,#schoolBriefText::after{animation:none!important}}
+#schoolResult{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#020b14b8;padding:12px}
+#schoolResult .schoolResultCard{width:min(100%,390px);background:var(--school-bg);color:var(--school-fg);border:1px solid var(--school-border);border-radius:6px;padding:20px 12px;text-align:center;display:grid;gap:13px;justify-items:center}
+#schoolResult h1{font-size:clamp(20px,6vw,29px);color:var(--school-accent);margin:0}#schoolResult p{font:600 16px/1.4 system-ui,sans-serif;margin:0}
+#schoolResult button{font-size:16px;padding:9px 24px;min-height:44px;background:var(--school-accent);color:#12242b}
+#schoolAward{width:94px;height:94px;object-fit:contain}html[data-skin="90s"] #schoolAward{image-rendering:pixelated}
+#schoolBrief[hidden],#schoolResult[hidden],#schoolResult [hidden],#schoolRetryActions[hidden],#schoolSteerCue[hidden]{display:none!important}

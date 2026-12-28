@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
 const memory=new Map();const box={store:{get:k=>memory.get(k),set:(k,v)=>memory.set(k,v)}};vm.createContext(box);vm.runInContext(fs.readFileSync(require.resolve('../dist/flight-log.js'),'utf8')+'\nthis.log=PilotLog;',box);const P=box.log;
-let l=P.read('APOLLO-94');assert.equal(P.rank(l),'RECRUIT');assert.equal(P.patches.length,60);assert.equal(P.unlocked(l).size,0);
+let l=P.read('APOLLO-94');assert.equal(P.rank(l),'RECRUIT');assert.equal(P.patches.length,61);assert.equal(P.unlocked(l).size,0);
 const land=(mission,level='cadet',stars=3,other={})=>P.landing('APOLLO-94',{mission,level,caught:true,stars,fuel:.4,seconds:12.5,score:900,...other});
 assert.deepEqual([...land('tower')].filter(id=>P.patches.slice(0,18).some(p=>p.id===id)).sort(),['first','precision','tower']);assert.equal(P.rank(P.read('APOLLO-94')),'FLIGHT OFFICER');
 land('sea');land('moon','cadet',2,{fuel:.04});assert.equal(P.rank(P.read('APOLLO-94')),'LIEUTENANT');assert(P.unlocked(P.read('APOLLO-94')).has('fumes'));

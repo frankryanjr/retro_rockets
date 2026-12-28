@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Retro Rockets — Alpha 0.7</title>
+<title>Retro Rockets — Alpha 0.8</title>
 <meta name="description" content="Retro Rockets: a retro vector lander. Catch, land and dock across six locations.">
 
 <style>
@@ -647,6 +647,7 @@ html[data-skin="90s"].ascentActive #pad #nextLeg{background:#df6541;color:#fff4a
   #stationReport dl{padding-block:3px;gap:2px}
 }
 </style>
+<link rel="stylesheet" href="flight-school.css">
 </head>
 <body>
 <main id="lobby" aria-label="Retro Rockets pilot selection">
@@ -727,7 +728,7 @@ html[data-skin="90s"].ascentActive #pad #nextLeg{background:#df6541;color:#fff4a
         <div id="profileList"></div>
         <button type="button" id="cancelLogin">BACK</button>
       </section>
-      <div id="deviceNote">Named pilots save landing and career scores online. Asteroids and Flight Log stay on this device.</div><div id="version">ALPHA 0.7 · 50’S SKIN</div>
+      <div id="deviceNote">Named pilots save landing and career scores online. Asteroids and Flight Log stay on this device.</div><div id="version">ALPHA 0.8 · 50’S SKIN</div>
     </div>
   </div>
 </main>
@@ -746,14 +747,16 @@ html[data-skin="90s"].ascentActive #pad #nextLeg{background:#df6541;color:#fff4a
     <div id="flightClock" hidden role="timer" aria-label="Elapsed flight time"><small id="clockLabel">TIME</small><span id="clockValue">00:00</span></div>
     <button class="top" id="quit" hidden>QUIT FLIGHT</button>
     <div id="home" hidden>
-      <h3 class="sectionTitle">SINGLE MISSION</h3>
+      <button id="schoolTile" type="button">FLIGHT SCHOOL</button>
+      <h3 class="sectionTitle">LANDING MISSIONS</h3>
       <div id="places">
         <button data-m="tower">TOWER</button><button data-m="sea">DRONE SHIP</button>
         <button data-m="moon">MOON</button><button data-m="mars">MARS</button>
         <button data-m="station">STATION</button><button data-m="asteroid">ASTEROID</button>
-        <button id="ascentTile" data-m="asteroids">ASTEROIDS</button>
       </div>
-      <h3 class="sectionTitle careerTitle">CAREER</h3>
+      <h3 class="sectionTitle modeTitle">GAME MODES</h3>
+      <div id="gameModes"><button id="ascentTile" data-m="asteroids" type="button">ASTEROIDS</button></div>
+      <h3 class="sectionTitle careerTitle">PILOT CAREER</h3>
       <div class="careerRow"><button id="career" type="button">CAREER</button><button id="flightLog" type="button">FLIGHT LOG</button></div>
       <div class="menuUtilities"><button id="menuBack" type="button">BACK</button><button id="menuSound" type="button" aria-pressed="true">SOUND: ON</button></div>
       <button id="missionScores" class="trophy" type="button">LEADERBOARDS</button>
@@ -774,6 +777,9 @@ html[data-skin="90s"].ascentActive #pad #nextLeg{background:#df6541;color:#fff4a
       <div class="row launchActions"><button id="back">BACK</button><button class="big" id="go">LAUNCH</button></div>
       <p id="best"></p>
     </div>
+    <div id="schoolSteerCue" hidden aria-hidden="true">◀</div>
+    <aside id="schoolBrief" hidden><div class="schoolBriefHead"><strong id="schoolBriefTitle">FLIGHT SCHOOL</strong><div id="schoolProgress" role="img"></div></div><p id="schoolBriefText" aria-hidden="true"></p><span id="schoolLive" class="schoolSr" role="status" aria-live="polite"></span><div id="schoolRetryActions" hidden><button id="schoolFailExit" type="button">MENU</button><button id="schoolAgain" type="button">TRY AGAIN</button></div></aside>
+    <section id="schoolResult" hidden role="dialog" aria-labelledby="schoolResultTitle"><div class="schoolResultCard"><img id="schoolAward" hidden alt="Flight School Graduate mission patch"><h1 id="schoolResultTitle"></h1><p id="schoolResultText"></p><button id="schoolExit" class="big" type="button">MENU</button></div></section>
     <section id="stationReport" hidden aria-labelledby="stationName" aria-live="polite">
       <p id="stationLevel"></p>
       <h1 id="stationName"></h1>
@@ -1104,6 +1110,7 @@ function end(s,why){s.state="crash";s.why=why;s.burn=0;return s}
 <script src="ascent-core.js"></script>
 <script src="ascent-art.js"></script>
 <script src="ascent-ui.js"></script>
+<script src="flight-school.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d");
 const mem={}; // still works for this visit if the browser refuses storage
@@ -1218,6 +1225,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)se
 
 /* ---- screens ---- */
 function home(){
+  if(FlightSchool.active)return FlightSchool.exit();
   AsteroidsUI.leave();
   $("flightClock").hidden=true;
   exampleActive=false;career=null;challenge=null;playing=false;shown=true;setPause(false);$("pause").hidden=true;
@@ -1262,7 +1270,9 @@ function setup(){
   $("demoBest").hidden=!!over||demoTime<demoDuration||!bestText;
 
 }
-$("places").onclick=e=>{const b=e.target.closest("button");if(!b)return;audio();if(b.dataset.m==="asteroids")return AsteroidsUI.enter();tgt=b.dataset.m;setup()};
+$("places").onclick=e=>{const b=e.target.closest("button");if(!b)return;audio();tgt=b.dataset.m;setup()};
+$("ascentTile").onclick=()=>{audio();AsteroidsUI.enter()};
+$("schoolTile").onclick=()=>FlightSchool.show();
 function careerStage(){const [m,o]=CAREER[Math.min(career.stage,CAREER.length-1)];tgt=m;if(m==="sea")sea=o;else if(o)padSize=o}
 const newCareer=()=>{challenge=null;career={stage:0,lives:3,score:0,elapsed:0,started:false,attempt:0,flights:[]};careerStage();setup()};
 $("career").onclick=()=>{audio();newCareer()};
@@ -2707,7 +2717,9 @@ function frame(now){
   const dt=Math.min(.033,elapsed);
   for(const k of["left","right","thrust"])input[k]=!!keys[k]||held[k].size>0;
   input.half=held.left.size>0||held.right.size>0; // side buttons fire at half power
+  if(FlightSchool.active&&FlightSchool.update(elapsed)){requestAnimationFrame(frame);return}
   if(AsteroidsUI.active){AsteroidsUI.tick(elapsed,dt,input);requestAnimationFrame(frame);return}
+  if(FlightSchool.active){FlightSchool.tick(dt,input);requestAnimationFrame(frame);return}
   if(!paused&&!exampleActive){
     if(playing){
       RR.capture(dt,input);
@@ -2919,7 +2931,7 @@ function recordLog(ids){newPatches=[...new Set([...newPatches,...ids])]}
 function recordAscentLog(state,docked,seconds){recordLog(PilotLog.ascent(pilot,{docked,leg:state.leg,delivered:state.delivered,impacts:state.impacts,seconds,score:state.score,level:state.level,cleanStreak:state.cleanStreak,wellsEscaped:state.wellsEscaped,twinDodges:state.twinDodges,riftCount:state.riftCount,laserMax:state.laserMax,fieldMax:state.fieldMax}))}
 function showPlay(){
   showPage("missions",'<div class="bar"><h2>'+mark("profile")+(pilot||"GUEST")+'</h2><button data-action="home">CHANGE PILOT</button></div><p id="rrOnlineStatus" class="boardNotice" role="status" hidden></p>');
-  RR.display();if(newPatches.length){const names=PilotLog.patches.filter(p=>newPatches.includes(p.id)).map(p=>p.name);newPatches=[];const note=document.createElement("p");note.className="newPatchNotice";note.setAttribute("role","status");note.textContent="NEW PATCH: "+names.join(" · ");hub.append(note)}playArea.hidden=false;hub.append(playArea);
+  RR.display();if(newPatches.length){const names=PilotLog.patches.filter(p=>newPatches.includes(p.id)).map(p=>p.name);newPatches=[];const note=document.createElement("p");note.className="newPatchNotice";note.setAttribute("role","status");note.textContent="NEW PATCH: "+names.join(" · ");hub.append(note)}playArea.hidden=false;hub.append(playArea);FlightSchool.updateTile();
 }
 // Read the new records and retain eligible scores from the old profile format.
 const fmt=n=>n.toLocaleString("en-IE");
@@ -3064,6 +3076,7 @@ hub.addEventListener("click",e=>{
   else if(b.dataset.startTarget!==undefined)FlightLogUI.startTarget(Number(b.dataset.startTarget));
   else if(b.dataset.copyTarget!==undefined)FlightLogUI.copyTarget(Number(b.dataset.copyTarget));
   else if(b.dataset.removeTarget!==undefined)FlightLogUI.removeTarget(Number(b.dataset.removeTarget));
+  else if(b.dataset.school!==undefined)FlightSchool.action(b.dataset.school,b.dataset.lesson);
   else if(b.dataset.action==="logback")showPlay();
   else if(b.dataset.challenge!==undefined)launchChallenge(Number(b.dataset.challenge));
   else if(b.dataset.action==="back")closeBoard();
@@ -3071,10 +3084,11 @@ hub.addEventListener("click",e=>{
 });
 addEventListener("keydown",e=>{
   if(e.key!=="Escape"||playing)return;
+  if(FlightSchool.active)return FlightSchool.exit();
   if(!$("setup").hidden&&!$("app").hidden)home();
   else if(!$("lobby").hidden){
     if($("lobby").dataset.view==="leaderboards")closeBoard();
-    else if($("lobby").dataset.view==="flight-log")showPlay();
+    else if(["flight-log","flight-school"].includes($("lobby").dataset.view))showPlay();
     else if(!hub.hidden)showLobby();
     else if(!$("profiles").hidden)showLogin(false);
   }
@@ -3094,9 +3108,11 @@ function applySkin(id,remember=true){
   for(const entry of Object.values(skins))if(entry.style)$(entry.style).media=entry===skin?"all":"not all";
   $("brand").innerHTML=skin.brand;$("launchArt").innerHTML=skin.launch;
   $("skyField").replaceChildren();skin.init?.();
-  $("version").textContent="ALPHA 0.7 · "+skin.label.toUpperCase();
+  $("version").textContent="ALPHA 0.8 · "+skin.label.toUpperCase();
   for(const button of $("skinOptions").children)button.setAttribute("aria-pressed",button.dataset.skin===id);
-  for(const button of $("places").children)button.innerHTML=button.dataset.m==="asteroids"?AscentArt.icon(id)+"ASTEROIDS":skin.missionMark(button.dataset.m)+PLACES[button.dataset.m][0];
+  for(const button of $("places").children)button.innerHTML=skin.missionMark(button.dataset.m)+PLACES[button.dataset.m][0];
+  $("ascentTile").innerHTML=AscentArt.icon(id)+"<span>ASTEROIDS</span>";
+  FlightSchool.updateTile();
   $("career").innerHTML=skin.missionMark("career")+"CAREER";
   $("flightLog").innerHTML=mark("log")+"FLIGHT LOG";
   demoNeedsDraw=true;exampleBackgroundDirty=true;
@@ -3111,6 +3127,7 @@ for(const [id,skin] of Object.entries(skins)){
 applySkin(store.get(skinKey)==="60s"?"90s":store.get(skinKey),false);
 showLobby();
 AsteroidsUI.init();
+FlightSchool.init();
 requestAnimationFrame(frame);
 </script>
 </body>

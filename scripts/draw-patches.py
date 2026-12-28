@@ -34,6 +34,8 @@ SPEC={
 "ds1":("circle","blue"),"cargo":("hex","gold"),"untouchable":("shield","teal"),"ds5":("diamond","gold")}
 SPEC.update({'second-chance': ('circle', 'teal'), 'booster-specialist': ('hex', 'light'), 'orbiter-specialist': ('hex', 'blue'), 'solo': ('diamond', 'teal'), 'double-trouble': ('wings', 'gold'), 'test-pilot': ('shield', 'blue'), 'chopstick': ('hex', 'gold'), 'perfect-storm': ('oct', 'blue'), 'small-step': ('circle', 'light'), 'red-veteran': ('delta', 'red'), 'orbital-mechanic': ('diamond', 'gold'), 'cosmic-cowboy': ('rock', 'gold'), 'feather': ('circle', 'teal'), 'on-target': ('oct', 'red'), 'fuel-miser': ('shield', 'teal'), 'clock': ('oct', 'gold'), 'golden-pair': ('wings', 'gold'), 'cool-pressure': ('shield', 'blue'), 'never-give-up': ('shield', 'red'), 'golden-career': ('star', 'gold'), 'odds': ('star', 'red'), 'race-clock': ('diamond', 'gold'), 'double-qualification': ('wings', 'teal'), 'distinguished': ('star', 'light'), 'ds3': ('diamond', 'teal'), 'ds10': ('star', 'blue'), 'courier': ('hex', 'gold'), 'haulier': ('shield', 'gold'), 'freight-master': ('star', 'gold'), 'pristine': ('diamond', 'light'), 'gravity-defier': ('circle', 'teal'), 'wormhole-wrangler': ('hex', 'blue'), 'close-encounters': ('oct', 'red'), 'rift-rider': ('diamond', 'teal'), 'laser-ace': ('delta', 'red'), 'force-nature': ('circle', 'teal'), 'frequent-flyer': ('shield', 'teal'), 'space-veteran': ('hex', 'light'), 'centurion': ('star', 'gold'), 'flight-hours': ('circle', 'blue'), 'living-legend': ('star', 'teal'), 'master-flight': ('star', 'gold')})
 RARITY={'first': 'bronze', 'tower': 'bronze', 'sea': 'bronze', 'moon': 'bronze', 'mars': 'bronze', 'station': 'bronze', 'asteroid': 'bronze', 'precision': 'silver', 'fumes': 'silver', 'all': 'silver', 'qualified': 'gold', 'career': 'silver', 'flawless': 'gold', 'ace': 'platinum', 'ds1': 'bronze', 'cargo': 'silver', 'untouchable': 'silver', 'ds5': 'gold', 'second-chance': 'bronze', 'booster-specialist': 'silver', 'orbiter-specialist': 'silver', 'solo': 'silver', 'double-trouble': 'bronze', 'test-pilot': 'bronze', 'chopstick': 'gold', 'perfect-storm': 'gold', 'small-step': 'silver', 'red-veteran': 'silver', 'orbital-mechanic': 'gold', 'cosmic-cowboy': 'silver', 'feather': 'bronze', 'on-target': 'silver', 'fuel-miser': 'silver', 'clock': 'silver', 'golden-pair': 'gold', 'cool-pressure': 'gold', 'never-give-up': 'silver', 'golden-career': 'gold', 'odds': 'platinum', 'race-clock': 'gold', 'double-qualification': 'gold', 'distinguished': 'platinum', 'ds3': 'silver', 'ds10': 'platinum', 'courier': 'silver', 'haulier': 'gold', 'freight-master': 'platinum', 'pristine': 'gold', 'gravity-defier': 'bronze', 'wormhole-wrangler': 'gold', 'close-encounters': 'silver', 'rift-rider': 'silver', 'laser-ace': 'gold', 'force-nature': 'gold', 'frequent-flyer': 'bronze', 'space-veteran': 'silver', 'centurion': 'gold', 'flight-hours': 'silver', 'living-legend': 'platinum', 'master-flight': 'platinum'}
+SPEC["school-graduate"]=("wings","gold")
+RARITY["school-graduate"]="silver"
 RANKS=["recruit","flight-officer","lieutenant","captain","commander","flight-director"]
 class Art:
     def __init__(self,skin):
@@ -159,7 +161,9 @@ class Art:
             self.spark(48,72,5);self.spark(25,28,4);self.spark(71,28,4)
     def patch(self,id):
         form,col=SPEC[id];self.rarity=RARITY[id];self.badge(form,col)
-        if id=="first":
+        if id=="school-graduate":
+            self.wings(48,50,.92,"gold");self.disk(48,49,22,"teal","light",2);self.rocket(48,46,.65,0,False);self.spark(48,20,5);self.line([(36,70),(48,77),(60,70)],"gold",2.5)
+        elif id=="first":
             self.disk(48,65,21,"blue","teal");self.rocket(49,43,.9,24);self.spark(24,28,5);self.spark(70,23,3)
         elif id=="tower":self.tower()
         elif id=="sea":
